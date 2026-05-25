@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<rect width="900" height="440" fill="#ffffff"/>
+<path d="M450,220 C280,220 280,70 110,70" stroke="#1a56db" stroke-width="2" fill="none" opacity="0.4"/>
+<path d="M450,220 C270,220 270,220 90,220" stroke="#7c3aed" stroke-width="2" fill="none" opacity="0.4"/>
+<path d="M450,220 C280,220 280,370 110,370" stroke="#059669" stroke-width="2" fill="none" opacity="0.4"/>
+<path d="M450,220 C620,220 620,100 790,100" stroke="#d97706" stroke-width="2" fill="none" opacity="0.4"/>
+<path d="M450,220 C620,220 620,340 790,340" stroke="#dc2626" stroke-width="2" fill="none" opacity="0.4"/>
+<rect x="365" y="192" width="170" height="56" rx="28" fill="#1a56db"/>
+<text x="450" y="227" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">Harness 培训</text>
+<rect x="50" y="48" width="120" height="44" rx="8" fill="#1a56db"/>
+<text x="110" y="66" text-anchor="middle" font-size="10" fill="#ffffff">模块一</text>
+<text x="110" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">认知重构</text>
+<line x1="170" y1="70" x2="195" y2="42" stroke="#1a56db" stroke-width="1" opacity="0.35"/>
+<circle cx="195" cy="42" r="4" fill="#1a56db" opacity="0.5"/>
+<text x="203" y="46" text-anchor="start" font-size="12" fill="#1f2937">范式演进路径</text>
+<line x1="170" y1="70" x2="195" y2="70" stroke="#1a56db" stroke-width="1" opacity="0.35"/>
+<circle cx="195" cy="70" r="4" fill="#1a56db" opacity="0.5"/>
+<text x="203" y="74" text-anchor="start" font-size="12" fill="#1f2937">方法论总览</text>
+<line x1="170" y1="70" x2="195" y2="98" stroke="#1a56db" stroke-width="1" opacity="0.35"/>
+<circle cx="195" cy="98" r="4" fill="#1a56db" opacity="0.5"/>
+<text x="203" y="102" text-anchor="start" font-size="12" fill="#1f2937">六阶段架构</text>
+<rect x="30" y="198" width="120" height="44" rx="8" fill="#7c3aed"/>
+<text x="90" y="216" text-anchor="middle" font-size="10" fill="#ffffff">模块二</text>
+<text x="90" y="234" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">需求工程</text>
+<line x1="150" y1="220" x2="175" y2="192" stroke="#7c3aed" stroke-width="1" opacity="0.35"/>
+<circle cx="175" cy="192" r="4" fill="#7c3aed" opacity="0.5"/>
+<text x="183" y="196" text-anchor="start" font-size="12" fill="#1f2937">PRD 设计原则</text>
+<line x1="150" y1="220" x2="175" y2="220" stroke="#7c3aed" stroke-width="1" opacity="0.35"/>
+<circle cx="175" cy="220" r="4" fill="#7c3aed" opacity="0.5"/>
+<text x="183" y="224" text-anchor="start" font-size="12" fill="#1f2937">验收标准编写</text>
+<line x1="150" y1="220" x2="175" y2="248" stroke="#7c3aed" stroke-width="1" opacity="0.35"/>
+<circle cx="175" cy="248" r="4" fill="#7c3aed" opacity="0.5"/>
+<text x="183" y="252" text-anchor="start" font-size="12" fill="#1f2937">任务分解策略</text>
+<rect x="50" y="348" width="120" height="44" rx="8" fill="#059669"/>
+<text x="110" y="366" text-anchor="middle" font-size="10" fill="#ffffff">模块三</text>
+<text x="110" y="384" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">多智能体编排</text>
+<line x1="170" y1="370" x2="195" y2="342" stroke="#059669" stroke-width="1" opacity="0.35"/>
+<circle cx="195" cy="342" r="4" fill="#059669" opacity="0.5"/>
+<text x="203" y="346" text-anchor="start" font-size="12" fill="#1f2937">对抗式验证</text>
+<line x1="170" y1="370" x2="195" y2="370" stroke="#059669" stroke-width="1" opacity="0.35"/>
+<circle cx="195" cy="370" r="4" fill="#059669" opacity="0.5"/>
+<text x="203" y="374" text-anchor="start" font-size="12" fill="#1f2937">超时防护</text>
+<line x1="170" y1="370" x2="195" y2="398" stroke="#059669" stroke-width="1" opacity="0.35"/>
+<circle cx="195" cy="398" r="4" fill="#059669" opacity="0.5"/>
+<text x="203" y="402" text-anchor="start" font-size="12" fill="#1f2937">状态机与降级</text>
+<rect x="730" y="78" width="120" height="44" rx="8" fill="#d97706"/>
+<text x="790" y="96" text-anchor="middle" font-size="10" fill="#ffffff">模块四</text>
+<text x="790" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">实战演练</text>
+<line x1="730" y1="100" x2="705" y2="72" stroke="#d97706" stroke-width="1" opacity="0.35"/>
+<circle cx="705" cy="72" r="4" fill="#d97706" opacity="0.5"/>
+<text x="697" y="76" text-anchor="end" font-size="12" fill="#1f2937">分组选题</text>
+<line x1="730" y1="100" x2="705" y2="100" stroke="#d97706" stroke-width="1" opacity="0.35"/>
+<circle cx="705" cy="100" r="4" fill="#d97706" opacity="0.5"/>
+<text x="697" y="104" text-anchor="end" font-size="12" fill="#1f2937">全流程实操</text>
+<line x1="730" y1="100" x2="705" y2="128" stroke="#d97706" stroke-width="1" opacity="0.35"/>
+<circle cx="705" cy="128" r="4" fill="#d97706" opacity="0.5"/>
+<text x="697" y="132" text-anchor="end" font-size="12" fill="#1f2937">现场调试</text>
+<rect x="730" y="318" width="120" height="44" rx="8" fill="#dc2626"/>
+<text x="790" y="336" text-anchor="middle" font-size="10" fill="#ffffff">模块五</text>
+<text x="790" y="354" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">总结规划</text>
+<line x1="730" y1="340" x2="705" y2="312" stroke="#dc2626" stroke-width="1" opacity="0.35"/>
+<circle cx="705" cy="312" r="4" fill="#dc2626" opacity="0.5"/>
+<text x="697" y="316" text-anchor="end" font-size="12" fill="#1f2937">最佳实践</text>
+<line x1="730" y1="340" x2="705" y2="340" stroke="#dc2626" stroke-width="1" opacity="0.35"/>
+<circle cx="705" cy="340" r="4" fill="#dc2626" opacity="0.5"/>
+<text x="697" y="344" text-anchor="end" font-size="12" fill="#1f2937">落地路径</text>
+<line x1="730" y1="340" x2="705" y2="368" stroke="#dc2626" stroke-width="1" opacity="0.35"/>
+<circle cx="705" cy="368" r="4" fill="#dc2626" opacity="0.5"/>
+<text x="697" y="372" text-anchor="end" font-size="12" fill="#1f2937">陪跑衔接</text>
+</svg>

@@ -1,0 +1,75 @@
+/**
+ * HICOOL 2026 · app-admin/ 共享品牌 token → CSS 变量。
+ * 决策 B：与 app/ 同源品牌 token（docs/design-system-spec.md §1 / app/uni.scss）一致。
+ * 自定义组件样式只引这些变量，禁止裸值（§8.2 验收清单）。Naive UI 组件色彩由 themeOverrides 注入。
+ */
+:root {
+  /* 品牌 */
+  --brand-primary: #4f46e5;
+  --brand-primary-hover: #6366f1;
+  --brand-primary-pressed: #4338ca;
+  --brand-secondary: #7c3aed;
+  --brand-accent: #2563eb;
+  --gradient-brand: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #2563eb 100%);
+
+  /* 文本 */
+  --text-title: #111827;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  --text-inverse: #ffffff;
+
+  /* 表面 / 背景 */
+  --bg-page: #f3f4f6;
+  --bg-subtle: #f9fafb;
+  --surface: #ffffff;
+  --divider: #e5e7eb;
+
+  /* 语义 */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #2563eb;
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 12px;
+
+  /* 间距（4px 栅格） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* 阴影 */
+  --shadow-elev-1: 0 1px 2px rgba(17, 24, 39, 0.06), 0 1px 3px rgba(17, 24, 39, 0.08);
+  --shadow-elev-2: 0 4px 12px rgba(17, 24, 39, 0.1);
+
+  /* 字体栈 */
+  --font-family: system-ui, -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+
+  /* 布局尺寸 */
+  --header-height: 56px;
+  --sider-width: 224px;
+  --sider-width-collapsed: 64px;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-title);
+  font-family: var(--font-family);
+}
+
+* {
+  box-sizing: border-box;
+}

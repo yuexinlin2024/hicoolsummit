@@ -1,0 +1,385 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^([A-Z][a-zA-Z0-9]+)$": "@/components/$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "HICOOL 2026",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/schedule/schedule",
+      "style": {
+        "navigationBarTitleText": "日程",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/schedule/my-schedule",
+      "style": {
+        "navigationBarTitleText": "我的日程",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/exhibitor/exhibitor",
+      "style": {
+        "navigationBarTitleText": "展商",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/exhibitor/detail",
+      "style": {
+        "navigationBarTitleText": "展商详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/exhibitor/exhibitor-manage",
+      "style": {
+        "navigationBarTitleText": "展商管理",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/exhibitor/exhibitor-activity-edit",
+      "style": {
+        "navigationBarTitleText": "现场活动编辑",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/mine/my-profile",
+      "style": {
+        "navigationBarTitleText": "我的资料",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/mine/my-profile-edit",
+      "style": {
+        "navigationBarTitleText": "我的资料",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/auth/login",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/auth/login-sms",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/auth/register-phone",
+      "style": {
+        "navigationBarTitleText": "注册",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/auth/register-email",
+      "style": {
+        "navigationBarTitleText": "注册",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/auth/profile-setup",
+      "style": {
+        "navigationBarTitleText": "完善资料",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/auth/country-select",
+      "style": {
+        "navigationBarTitleText": "选择国家",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/auth/terms",
+      "style": {
+        "navigationBarTitleText": "注册协议",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/auth/privacy",
+      "style": {
+        "navigationBarTitleText": "隐私政策",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/assistant/assistant",
+      "style": {
+        "navigationBarTitleText": "AI 峰会助手",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/activity/detail",
+      "style": {
+        "navigationBarTitleText": "活动详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/activity/register",
+      "style": {
+        "navigationBarTitleText": "活动报名",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/activity/register-success",
+      "style": {
+        "navigationBarTitleText": "备用成功页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/activity/activity-manage",
+      "style": {
+        "navigationBarTitleText": "活动管理",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/activity/checkin-qrcode",
+      "style": {
+        "navigationBarTitleText": "活动签到码",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/activity/activity-edit",
+      "style": {
+        "navigationBarTitleText": "编辑活动",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/activity/speaker-list",
+      "style": {
+        "navigationBarTitleText": "活动嘉宾",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/activity/speaker-edit",
+      "style": {
+        "navigationBarTitleText": "编辑嘉宾",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/activity/agenda-list",
+      "style": {
+        "navigationBarTitleText": "活动议程",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/activity/agenda-edit",
+      "style": {
+        "navigationBarTitleText": "编辑议程",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/activity/ai-import",
+      "style": {
+        "navigationBarTitleText": "AI 智能导入",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/ticket/ticket",
+      "style": {
+        "navigationBarTitleText": "峰会门票",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/ticket/my-ticket",
+      "style": {
+        "navigationBarTitleText": "我的门票",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/stamps/my-stamps",
+      "style": {
+        "navigationBarTitleText": "展台集章",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/staff/gift-verify",
+      "style": {
+        "navigationBarTitleText": "礼品核验",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/invite/audience-invite",
+      "style": {
+        "navigationBarTitleText": "观众邀请",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/invite/invite-generated",
+      "style": {
+        "navigationBarTitleText": "观众邀请",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/social/audience-list",
+      "style": {
+        "navigationBarTitleText": "商务连接",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/social/contact-card",
+      "style": {
+        "navigationBarTitleText": "联系人名片",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/social/audience-card",
+      "style": {
+        "navigationBarTitleText": "嘉宾名片",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/social/chat-detail",
+      "style": {
+        "navigationBarTitleText": "交流意向",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/social/message-list",
+      "style": {
+        "navigationBarTitleText": "联系记录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/social/message-detail",
+      "style": {
+        "navigationBarTitleText": "联系详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/notice/notification-list",
+      "style": {
+        "navigationBarTitleText": "通知",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/notice/notification-detail",
+      "style": {
+        "navigationBarTitleText": "通知详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/cooperation/cooperation",
+      "style": {
+        "navigationBarTitleText": "峰会合作",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/cooperation/exhibitor",
+      "style": {
+        "navigationBarTitleText": "成为峰会展商",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/cooperation/roadshow",
+      "style": {
+        "navigationBarTitleText": "参加项目路演",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/cooperation/product",
+      "style": {
+        "navigationBarTitleText": "发布新产品",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/cooperation/sponsor",
+      "style": {
+        "navigationBarTitleText": "成为合作伙伴",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/venue/venue-nav",
+      "style": {
+        "navigationBarTitleText": "场馆导览",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/venue/venue-service",
+      "style": {
+        "navigationBarTitleText": "场馆服务",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "tabBar": {
+    "color": "#9ca3af",
+    "selectedColor": "#4f46e5",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/schedule/schedule", "text": "日程" },
+      { "pagePath": "pages/exhibitor/exhibitor", "text": "展商" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "HICOOL 2026 全球创业者峰会",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f3f4f6"
+  }
+}

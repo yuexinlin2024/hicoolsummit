@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 325" width="800" height="325" style="background:#FFFFFF">
+<defs>
+  <marker id="ah" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#0F3460"/>
+  </marker>
+  <marker id="ah-red" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#C0392B"/>
+  </marker>
+  <marker id="ah-green" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#2D8B4E"/>
+  </marker>
+</defs>
+<text x="400" y="28" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold" fill="#1A1A2E">迭代精化补全内部机制（阶段3）</text>
+<rect x="20" y="60" width="130" height="44" rx="8" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="85.0" y="86.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="normal" fill="#1A1A2E">需求文档</text>
+<rect x="20" y="115" width="130" height="44" rx="8" fill="#FFF3E0" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="85.0" y="141.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="normal" fill="#1A1A2E">当前任务清单</text>
+<rect x="180" y="50" width="440" height="260" rx="12" fill="none" stroke="#0F3460" stroke-width="2" stroke-dasharray="8,4"/>
+<text x="400" y="73" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#0F3460">多轮独立审查循环（最多 N 轮）</text>
+<rect x="210" y="88" width="200" height="50" rx="8" fill="#E3F2FD" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="310.0" y="109.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">全新 LLM 实例</text>
+<text x="310.0" y="125.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">（独立审计员角色）</text>
+<rect x="210" y="150" width="380" height="25" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400.0" y="166.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="normal" fill="#1A1A2E">  1. 逐段提取需求文档功能点</text>
+<rect x="210" y="178" width="380" height="25" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400.0" y="194.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="normal" fill="#1A1A2E">  2. 逐一对照任务清单已有任务</text>
+<rect x="210" y="206" width="380" height="25" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400.0" y="222.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="normal" fill="#1A1A2E">  3. 识别遗漏 / 过大 / 缺失的任务</text>
+<rect x="210" y="234" width="380" height="25" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400.0" y="250.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="normal" fill="#1A1A2E">  4. 直接补充到任务清单文件</text>
+<rect x="210" y="268" width="380" height="30" rx="4" fill="#FFF9C4" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400.0" y="286.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="normal" fill="#1A1A2E">收敛检测：任务数无变化 + 审查完毕标记 → 终止</text>
+<line x1="150" y1="82" x2="208" y2="100" stroke="#0F3460" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="150" y1="137" x2="208" y2="137" stroke="#0F3460" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ah)"/>
+<rect x="650" y="90" width="130" height="50" rx="8" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="715.0" y="111.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">完整</text>
+<text x="715.0" y="128.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">任务清单</text>
+<line x1="620" y1="115" x2="648" y2="115" stroke="#0F3460" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M 590 280 Q 620 280 620 160 Q 620 88 590 88" fill="none" stroke="#0F3460" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ah)"/>
+<text x="640" y="190" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" font-weight="normal" fill="#0F3460">下一轮</text>
+
+</svg>

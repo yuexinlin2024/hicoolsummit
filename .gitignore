@@ -1,0 +1,77 @@
+# ============================================================
+# HICOOL 2026 峰会 · 根目录 .gitignore（monorepo）
+# 子工程 app/、app-admin/、app-server/ 各自带 .gitignore，
+# git 会对各子树自动应用，故此处只补：根级大文件 + Ralph 临时产物 + 全树安全网。
+# ============================================================
+
+# --- 大二进制 / 归档（绝不入库；如需分发用 Git LFS 或外部存储）---
+hicoolsummit2.zip
+*.zip
+# Office 导出件体积巨大（pptx 134M / docx 34M）且 .md 才是源 → 忽略导出件，保留 .md 源
+*.pptx
+*.docx
+# 提示：docs/harness-figures/*.png 约 33MB（被已入库 .md 引用，暂保留）。
+# 如想进一步瘦身，可解开下面一行忽略这些演示大图：
+# docs/harness-figures/*.png
+
+# --- Ralph 自主 agent 的临时产物 / 检查点备份 ---
+scripts/ralph/__pycache__/
+scripts/ralph/*.bak
+scripts/ralph/_verify_*.png
+scripts/ralph/_smoke_*.php
+scripts/ralph/screenshots/
+# us055.json 等中间临时 JSON（如属正式产物请删掉本行）
+scripts/ralph/us*.json
+
+# --- Validator / agent-browser 验证临时目录与截图 ---
+.validator-tmp/
+screenshots/
+_verify_*.png
+_smoke_*.php
+
+# ============================================================
+# 全树安全网（防新增子工程忘记建自己的 .gitignore）
+# 子工程已忽略的同名规则在这里重复无害。
+# ============================================================
+
+# 依赖
+**/node_modules/
+app-server/vendor/
+
+# 构建产物
+**/dist/
+**/dist-ssr/
+app/unpackage/
+
+# 前端缓存
+**/.vite/
+
+# PHP 后端运行时 / 测试缓存 / 本地敏感配置
+app-server/runtime/*
+!app-server/runtime/.gitkeep
+app-server/.phpunit.cache/
+app-server/.phpunit.result.cache
+app-server/config/*_dev.php
+app-server/config/*_local.php
+app-server/config/dbs_*.php
+
+# 环境变量（含密钥，禁止提交）
+.env
+.env.*
+!.env.example
+*.local
+
+# ============================================================
+# IDE / 操作系统垃圾
+# ============================================================
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# Claude Code 本地个人配置（项目级 .claude/ 其余内容可提交）
+# ============================================================
+.claude/settings.local.json

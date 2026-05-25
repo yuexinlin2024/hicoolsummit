@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<rect width="900" height="440" fill="#ffffff"/>
+<text x="450" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">价值收益分析</text>
+<line x1="460" y1="60" x2="460" y2="420" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="230" y="74" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">功能交付效率对比</text>
+<text x="50" y="107" font-size="12" font-weight="bold" fill="#1f2937">单功能交付周期</text>
+<rect x="50" y="115" width="280" height="16" rx="4" fill="#fca5a5"/>
+<text x="335" y="128" font-size="10" fill="#dc2626">3-5 天</text>
+<rect x="50" y="135" width="33" height="16" rx="4" fill="#86efac"/>
+<text x="88" y="148" font-size="10" fill="#059669">4-8 小时</text>
+<text x="50" y="185" font-size="12" font-weight="bold" fill="#1f2937">代码审查成本</text>
+<rect x="50" y="193" width="210" height="16" rx="4" fill="#fca5a5"/>
+<text x="265" y="206" font-size="10" fill="#dc2626">2-4 小时/PR</text>
+<rect x="50" y="213" width="22" height="16" rx="4" fill="#86efac"/>
+<text x="77" y="226" font-size="10" fill="#059669">自动验证</text>
+<text x="50" y="263" font-size="12" font-weight="bold" fill="#1f2937">需求遗漏率</text>
+<rect x="50" y="271" width="154" height="16" rx="4" fill="#fca5a5"/>
+<text x="209" y="284" font-size="10" fill="#dc2626">15-30%</text>
+<rect x="50" y="291" width="22" height="16" rx="4" fill="#86efac"/>
+<text x="77" y="304" font-size="10" fill="#059669">&#60;5%</text>
+<text x="50" y="341" font-size="12" font-weight="bold" fill="#1f2937">夜间/周末产能</text>
+<rect x="50" y="349" width="16" height="16" rx="4" fill="#fca5a5"/>
+<text x="71" y="362" font-size="10" fill="#dc2626">0</text>
+<rect x="50" y="369" width="252" height="16" rx="4" fill="#86efac"/>
+<text x="307" y="382" font-size="10" fill="#059669">24/7 运行</text>
+<rect x="50" y="410" width="12" height="12" rx="2" fill="#fca5a5"/>
+<text x="68" y="420" font-size="10" fill="#1f2937">传统模式</text>
+<rect x="130" y="410" width="12" height="12" rx="2" fill="#86efac"/>
+<text x="148" y="420" font-size="10" fill="#1f2937">Harness 模式</text>
+<text x="670" y="74" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">核心价值</text>
+<rect x="490" y="90" width="360" height="54" rx="10" fill="#dbeafe" stroke="#1a56db" stroke-width="1.5"/>
+<text x="515" y="112" font-size="13" font-weight="bold" fill="#1a56db">交付速度</text>
+<text x="515" y="130" font-size="11" fill="#6b7280">功能交付提速</text>
+<text x="820" y="122" text-anchor="end" font-size="20" font-weight="bold" fill="#1a56db">5-10x</text>
+<rect x="490" y="154" width="360" height="54" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="515" y="176" font-size="13" font-weight="bold" fill="#dc2626">质量保障</text>
+<text x="515" y="194" font-size="11" fill="#6b7280">消除自检偏差</text>
+<text x="820" y="186" text-anchor="end" font-size="20" font-weight="bold" fill="#dc2626">对抗验证</text>
+<rect x="490" y="218" width="360" height="54" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="515" y="240" font-size="13" font-weight="bold" fill="#059669">成本优化</text>
+<text x="515" y="258" font-size="11" fill="#6b7280">人力时间节省</text>
+<text x="820" y="250" text-anchor="end" font-size="20" font-weight="bold" fill="#059669">显著降低</text>
+<rect x="490" y="282" width="360" height="54" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="515" y="304" font-size="13" font-weight="bold" fill="#7c3aed">持续运行</text>
+<text x="515" y="322" font-size="11" fill="#6b7280">无人值守交付</text>
+<text x="820" y="314" text-anchor="end" font-size="20" font-weight="bold" fill="#7c3aed">24/7</text>
+<rect x="490" y="346" width="360" height="54" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="515" y="368" font-size="13" font-weight="bold" fill="#d97706">知识沉淀</text>
+<text x="515" y="386" font-size="11" fill="#6b7280">跨迭代学习</text>
+<text x="820" y="378" text-anchor="end" font-size="20" font-weight="bold" fill="#d97706">自动积累</text>
+</svg>

@@ -1,0 +1,2119 @@
+{
+  "project": "HICOOL 2026 全球创业者峰会全栈工程",
+  "branchName": "ralph/hicool-2026-summit-fullstack",
+  "description": "三端独立工程：app/(uni-app+Vue3+TS+Vite，输出 H5/微信小程序/iOS/Android)、app-admin/(Vue3+Vite+Naive UI 2+Pinia+vue-router4+TS strict，部署 admin-summit.hc-cup.com)、app-server/(PHP 8.3+PhalApi+MySQL)。app/ C 端与移动管理页按 summit_html_codex 下 HTML 原型 1:1 实现，业务规则参考其 PRD.md；app-admin/ 无原型按 PRD 业务规则 + Naive UI 范式全新设计；第三方依赖走适配层+开关+Mock 兜底。详见 tasks/prd-hicool-2026-summit-fullstack.md。",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "app/ uni-app 工程底座初始化",
+      "description": "作为开发者，我需要 uni-app + Vue3 + TS + Vite 工程底座，以便后续页面在统一规范下开发并可输出四端。",
+      "acceptanceCriteria": [
+        "工程可 dev:h5 启动并渲染空白首页路由，可构建微信小程序产物",
+        "集成 vue-router(uni 路由)、Pinia、i18n(zh/en 词典骨架)、请求封装层(统一 baseURL、token 注入、错误处理、loading)、环境配置(dev/test/prod)；请求层支持 VITE_USE_MOCK 开关在服务层分流 mock(非拦截网络)",
+        "落地完整 design token(uni.scss + CSS 变量)：色彩(品牌/文本/表面/语义)、字阶(display/h1/h2/h3/body/caption)、间距(4px 栅格)、圆角、阴影(elev-1/elev-2/发丝线)、动效(时长/缓动)、z-index；详见 docs/design-system-spec.md",
+        "单位策略：布局/字号走 rpx(375 基准，SCSS 函数封装)，屏宽>430px 容器封顶居中，发丝线/边框走 px",
+        "基础组件齐备：AppButton(含 loading/disabled/按压态)、SectionCard、StatusTag、FormField+InlineError、AppImage(锁比例+懒加载+占位)、Avatar、Skeleton、EmptyState、ErrorState、Toast、Modal、ActionSheet、Tabs/DateTabs/FilterChips、QRCodePanel",
+        "移动端容器最大宽 390px 居中、适配 320-428px、iOS 安全区适配、触控目标≥44",
+        "所有组件样式只引 token，禁止裸值",
+        "图标系统：统一用 Remix Icon(ri) 语言；app/ 自建按需 iconfont 子集(本地 @font-face)+ Icon.vue 语义名映射(NAME_MAP)，四端含微信小程序可用；多色/CMS上传图标走 image；详见 docs/icon-system.md",
+        "Typecheck 通过"
+      ],
+      "priority": 1,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-114",
+      "title": "前端数据契约与服务层(types + services + Mock 分流)",
+      "description": "作为前端，我需要类型化数据契约与服务层，使页面可对着 mock 独立运行，翻开关即接真接口。",
+      "acceptanceCriteria": [
+        "types/ 按域定义 TS 模型(user/activity/ticket/exhibitor/social/cms 等)，关键字段对齐 PRD §1.8.4，多语言用 {zh,en}",
+        "services/ 每域类型化函数(getHomeConfig/getScheduleList/getActivityDetail/getMyTickets 等)，返回值用 types",
+        "utils/request.ts 封装 uni.request + 统一错误/loading + 读取 VITE_USE_MOCK：开则分流到服务层 mock(150-400ms 随机延迟、可模拟错误)，关则走真实接口",
+        "翻 VITE_USE_MOCK=false 即切真实 API，页面与 service 签名不变",
+        "严禁用 MSW/vite-plugin-mock 做多端 mock；详见 docs/frontend-mock-strategy.md",
+        "Typecheck 通过"
+      ],
+      "priority": 2,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-115",
+      "title": "主链路 Mock fixtures(边界态覆盖)",
+      "description": "作为前端，我需要主链路 mock 数据并覆盖边界态，使前端可独立运行并验证质感组件。",
+      "acceptanceCriteria": [
+        "mock/ 提供 home/schedule/activity-detail/my-ticket 主链路 fixtures，满足 types 类型",
+        "覆盖边界态：空列表、接口失败、超长文案/中英混排、可选字段缺失(展商 video/website/邮箱 null)、多张门票+不同票种主题色、三层状态(报名/直播/用户报名)组合、加载延迟",
+        "列表量大可用 faker 批量；图片用占位(H5 dev 任意 URL，标注小程序需域名白名单/本地 static)",
+        "配合 services 在 USE_MOCK 下返回，app/ 前端页可独立于后端运行并 dev:h5 预览",
+        "Typecheck 通过"
+      ],
+      "priority": 3,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-018",
+      "title": "app 登录页(账密 + 短信)",
+      "description": "作为用户，我想用账号密码或短信验证码登录，登录后进入首页。",
+      "acceptanceCriteria": [
+        "1:1 还原 login.html 与 login-sms.html",
+        "账密登录校验手机/邮箱+密码必填；短信登录校验手机号与验证码格式；错误用页面内提示不用浏览器原生弹窗",
+        "短信验证码 60 秒倒计时按钮禁用；展示 Google/微信第三方登录入口",
+        "登录成功跳转首页",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 4,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-019",
+      "title": "app 注册页(手机/邮箱 + 滑动验证)",
+      "description": "作为新用户，我想注册账号，且系统能防机器批量注册与验证码盗刷。",
+      "acceptanceCriteria": [
+        "1:1 还原 register-phone.html 与 register-email.html，支持手机/邮箱切换",
+        "必填手机/邮箱+验证码+密码，勾选注册协议与隐私政策方可提交",
+        "人机滑动验证默认前置于获取验证码，未通过不可发码不可提交；失败用页面内提示引导重试",
+        "注册成功跳转完善资料页",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 5,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-020",
+      "title": "app 完善资料页 + 国家区号选择",
+      "description": "作为新注册用户，我想完善资料(可跳过)，并能选择国际区号。",
+      "acceptanceCriteria": [
+        "1:1 还原 profile-setup.html 与 country-select.html",
+        "头像上传；身份选择用 Bottom Sheet(创业者/投资机构/政府/大企业/媒体/高校/观众/其他)，仅作展示标签不决定权限",
+        "区号含常用 10 国 + A-Z 全球列表；当前页不提供公开我的名片开关；允许跳过进首页",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 6,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-021",
+      "title": "app 法律协议页(注册协议/隐私政策)",
+      "description": "作为用户，我想查看注册协议与隐私政策。",
+      "acceptanceCriteria": [
+        "1:1 还原 terms.html 与 privacy.html，可从注册页跳入并返回",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 7,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-024",
+      "title": "app 首页骨架与三阶段渲染 + 底部导航",
+      "description": "作为用户，我想看到按当前运营阶段动态渲染的首页与固定底部导航。",
+      "acceptanceCriteria": [
+        "1:1 还原 index_招募.html(默认)，并以同一骨架覆盖 index_宣传.html 与 index_冲刺.html 的阶段差异",
+        "后台 stage 驱动 基础配置+阶段覆盖：模块显隐、文案、图片、数据、跳转、快捷入口按 overrides[stage] 优先",
+        "底部导航固定 4 项(首页/日程/展商/我的)，无中间悬浮门票入口；日程 Tab 支持后台开关",
+        "后台文案按当前语言取值，缺失回退中文",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 8,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-025",
+      "title": "app 首页 Hero + 快捷入口模块",
+      "description": "作为用户，我想浏览 Hero 头图与快捷功能入口。",
+      "acceptanceCriteria": [
+        "Hero 支持富文本主内容+日期+地点+背景(渐变/图)+装饰图，宣传期可展示 CTA 按钮",
+        "快捷入口按 sort_order 升序渲染，每行最多 5 个且支持多行，单入口可独立显隐",
+        "招募/冲刺期均含 我的门票 入口",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 9,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-026",
+      "title": "app 首页 峰会亮点 + 峰会影响力模块",
+      "description": "作为用户，我想浏览峰会亮点卡片与影响力数据。",
+      "acceptanceCriteria": [
+        "峰会亮点 4 张图文卡片，按 sort_order 与显示开关渲染",
+        "峰会影响力：简介文案 + 6 数据卡(3x2) + 赛道列表(2 列)，按排序与显隐渲染",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 10,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-027",
+      "title": "app 首页 峰会活动(Tab) + 峰会嘉宾模块",
+      "description": "作为用户，我想浏览峰会活动分区 Tab 与嘉宾九宫格。",
+      "acceptanceCriteria": [
+        "峰会活动 Tab(list/tags 两种内容类型) + 底部场馆导览图与跳转",
+        "峰会嘉宾 9 宫格(姓名/头衔/头像)，按排序与显隐渲染",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 11,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-028",
+      "title": "app 首页 媒体报道 + 荣誉赞助 + 合作伙伴模块",
+      "description": "作为用户，我想浏览媒体报道、赞助商与合作伙伴。",
+      "acceptanceCriteria": [
+        "媒体报道：传播数据组 + 2 张图卡(含点亮全球图片裁切与文案)",
+        "荣誉赞助/合作伙伴 Logo 墙，支持移动端/小程序端/PC 端独立 Logo 缩放比例",
+        "各项按 sort_order 与显示开关渲染",
+        "合作伙伴按分组两层结构渲染：每个分组展示 分组名称 + 组内伙伴列表，分组按 显示样式(row 横排 / grid-4 四列网格)布局；荣誉赞助为扁平赞助商列表；Logo 为空时以名称文字占位(对应原始 PRD §4.2.8/§4.2.9)",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 12,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-029",
+      "title": "app AI 助手浮球与会话页",
+      "description": "作为用户，我想点击首页浮球进入 AI 峰会助手。",
+      "acceptanceCriteria": [
+        "首页固定悬浮入口，显隐/图标/跳转由 CMS 配置",
+        "1:1 还原 ai-assistant.html",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 13,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-116",
+      "title": "app 首页 领票通知横幅模块",
+      "description": "作为用户，我想在招募期/冲刺期首页看到一个可关闭的领票/开场提醒横幅。补 PRD §3.2.3/§3.2.4 首页默认模块骨架与 §4.2.11 配置、§4.3 CMS 接口示例(modules 含 ticketNotify+overrides.sprint)均列『领票通知』为启用模块，但结构化 PRD 与 prd.json 首页模块(US-024~029)、admin CMS(US-085)整体遗漏的缺口。",
+      "acceptanceCriteria": [
+        "领票通知为 CMS 驱动的可关闭横幅，按 §3.2.3 在招募期/冲刺期展示(默认开启)；归入首页同一模块骨架(建议置于 AI 助手浮球/底部导航附近)，与 US-024 骨架协同渲染",
+        "字段读 §4.2.11：显示开关、通知标题、通知内容、跳转链接、图标、阶段覆盖；overrides[stage] 可覆盖标题/内容/图标/跳转/显隐；文案按当前语言取值，缺失回退中文",
+        "用户可手动关闭横幅(本次会话内不再展示)；点击横幅按配置跳转目标页",
+        "数据走 US-022 cms API 既有 modules 契约(type=ticketNotify，含 data 与 overrides)，无需新增接口；admin 侧配置并入 US-085",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 14,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-033",
+      "title": "app 日程列表页",
+      "description": "作为用户，我想按日期与分舞台筛选查看活动并报名。",
+      "acceptanceCriteria": [
+        "1:1 还原 schedule.html",
+        "日期 Tab 按可见日期动态显示(1-3 天)，含当前自然日默认选当天否则选首个可用",
+        "分舞台筛选按已启用分舞台动态展示、可展开收起、单选切换",
+        "活动卡片含日期时间/标题/地点+导航/前台报名人数(活动基数+报名数)/报名状态标签/用户报名按钮/直播状态标签三者独立展示",
+        "直播按钮规则：未结束+配房间号+可直播显示直播；已结束不显示直播；回放开关+回放入口显示回放；未配则不显示",
+        "点立即报名：未购票提示并跳购票页；已购票当前页提示报名成功并加入我的日程；仅标题进详情",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 15,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-034",
+      "title": "app 我的日程页(时间轴)",
+      "description": "作为用户，我想用时间轴查看我已报名的日程。",
+      "acceptanceCriteria": [
+        "1:1 还原 my-schedule.html",
+        "日期 Tab 按已报名日期动态显示，默认选中规则同日程列表",
+        "时间轴竖线+圆点(进行中蓝/未来空心)；卡片显示标题/地点+导航/前台报名人数/状态标签，不展示分舞台标签与嘉宾姓名",
+        "卡片支持分享；直播/回放按钮规则同日程列表",
+        "页面受后台『我的日程显示开关』控制(默认开启)，关闭时入口隐藏/页面不可达(对应原始 PRD §3.3.2)",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 16,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-035",
+      "title": "app 活动详情页",
+      "description": "作为用户，我想查看活动详情、议程、嘉宾与报名观众并报名。",
+      "acceptanceCriteria": [
+        "1:1 还原 activity-detail.html，含 详情/报名观众 Tab",
+        "顶部活动头图；时间地点双列卡含导航；进入累计浏览量但前台不展示浏览量",
+        "活动介绍富文本默认折叠+展开收起；嘉宾头像点击进 audience-card；议程时间轴分类标签读议程分类库",
+        "直播入口规则同日程列表；报名交互：未购票跳购票页，已购票当前页提示成功并加入我的日程",
+        "报名观众 Tab：搜索+名片卡列表(风格同商务连接)+发邮件/留言，普通观众点卡进 contact-card，仅展示已填姓名用户",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 17,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-036",
+      "title": "app 活动报名表单页",
+      "description": "作为用户，我想填写报名信息完成报名。",
+      "acceptanceCriteria": [
+        "1:1 还原 activity-register.html；字段姓名*、手机号*、身份*、单位、职务、邮箱、协议确认*",
+        "报名前校验购票：未购票跳购票页；已购票直接成功并加入我的日程",
+        "表单错误页面内提示不用原生弹窗",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 18,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-037",
+      "title": "app 购票页与备用成功页",
+      "description": "作为未购票用户，我想被引导去购票；并保留兼容成功页。",
+      "acceptanceCriteria": [
+        "1:1 还原 ticket.html(票种权益/价格/购买按钮，仅引导购票不承载已持票查看)",
+        "1:1 还原 register-success.html，标注为备用/兼容成功页，非主流程默认跳转",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 19,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-041",
+      "title": "app 我的门票页(多票 + 票种主题)",
+      "description": "作为用户，我想查看本人名下全部门票并切换查看。",
+      "acceptanceCriteria": [
+        "1:1 还原 my-ticket.html",
+        "多票按实例逐张展示不以票种去重，支持列表/切换查看",
+        "票面主题色按持有票种后台配置渲染不写死，未配置回退默认主题",
+        "单票展示持票人/票号/日期/地点/入场二维码/权益弹层/VIP 升级入口/有效状态条/保存图片/分享",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 20,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-042",
+      "title": "app 展台集章页",
+      "description": "作为用户，我想查看集章进度并扫码打卡，集齐换礼品。",
+      "acceptanceCriteria": [
+        "1:1 还原 my-stamps.html；展示进度(如 3/5)、已集/未集占位、规则说明",
+        "扫码打卡入口(扫码能力按端适配)；每个展台仅可打卡一次",
+        "集齐生成兑换码+二维码；已领取展示已领取与领取时间",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 21,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-043",
+      "title": "app 礼品核验页(工作人员)",
+      "description": "作为工作人员，我想核验用户兑换码并发放礼品。",
+      "acceptanceCriteria": [
+        "1:1 还原 gift-verify.html，仅工作人员可见",
+        "输入/扫描兑换码查询用户名称/兑换码/集章进度/打卡记录/是否已发放",
+        "满足条件且未发放可确认发放并记录时间状态；无效/不足/已发放给出提示并禁止重复发放",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 22,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-046",
+      "title": "app 观众邀请页",
+      "description": "作为已关联的内部员工，我想配置邀请参数并查看我的邀请记录。",
+      "acceptanceCriteria": [
+        "1:1 还原 audience-invite.html",
+        "入口仅对后台已完成账号关联的内部员工显示(在我的页内)",
+        "配置邀请参数：页面类型(英文页/小程序/H5)*、语种(zh/en)*、跳转页面*、邀请备注",
+        "可查看本人邀请记录列表与状态(未访问/已访问/已注册成功)",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 23,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-047",
+      "title": "app 生成邀请码页",
+      "description": "作为内部员工，我想生成邀请链接与二维码并分享保存。",
+      "acceptanceCriteria": [
+        "1:1 还原 invite-generated.html",
+        "生成邀请链接+二维码(二维码内容=邀请链接)；支持复制、分享、保存图片",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 24,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-051",
+      "title": "app 峰会观众列表页",
+      "description": "作为用户，我想按身份筛选查找可联系的人。",
+      "acceptanceCriteria": [
+        "1:1 还原 audience-list.html；搜索(姓名/公司/职务/关键词)+身份筛选(读后台身份字典)",
+        "卡片：头像/姓名/身份标签/职位公司/简介摘要/收藏",
+        "仅展示已报名注册+已填姓名+允许对外展示名片的用户",
+        "普通联系人点卡进 contact-card，嘉宾点卡进 audience-card",
+        "列表按 card_visibility_scope 过滤：『仅报名可见』对象仅对已登录峰会注册用户进入列表，未满足条件者不展示(对应原始 PRD §3.8.7)",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 25,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-052",
+      "title": "app 联系人名片页",
+      "description": "作为用户，我想查看普通联系人名片并发起轻连接。",
+      "acceptanceCriteria": [
+        "1:1 还原 contact-card.html(不含交换名片)",
+        "头部/简介/参与议程/标签；底部收藏-发邮件-留言",
+        "未登录提示先登录；对方关闭名片不可查看",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 26,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-053",
+      "title": "app 嘉宾名片页",
+      "description": "作为用户，我想查看嘉宾名片并申请交换名片。",
+      "acceptanceCriteria": [
+        "1:1 还原 audience-card.html",
+        "头部/简介/参与议程/名片交换状态(未申请/待处理/已同意/已拒绝)/联系方式(仅同意后展示完整)",
+        "仅嘉宾且已开启公开我的名片才展示交换名片入口；按钮态：交换名片/待对方处理/查看联系方式/已拒绝",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 27,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-054",
+      "title": "app 交流意向提交页",
+      "description": "作为用户，我想提交交流意向(非聊天)。",
+      "acceptanceCriteria": [
+        "1:1 还原 chat-detail.html(交流意向表单非聊天页)",
+        "字段目标对象/类型+姓名/公司/职务/邮箱/手机/留言/交流目的",
+        "提交成功提示 已提交我们会协助转达/联系，进后台处理池",
+        "不出现 IM/在线状态/已读未读等语义",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 28,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-056",
+      "title": "app 联系记录列表与详情页",
+      "description": "作为用户，我想查看联系记录与处理状态。",
+      "acceptanceCriteria": [
+        "1:1 还原 message-list.html 与 message-detail.html",
+        "嘉宾在此额外承载别人发给我的交换名片申请并可进入处理",
+        "不展示在线/已读未读/输入中等 IM 语义；本期不支持会话式回复",
+        "联系记录项展示 头像/姓名+身份标签/最新留言摘要/时间/处理状态/联系方式类型(对应原始 PRD §3.9.1)",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 29,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-057",
+      "title": "app 通知列表与详情页",
+      "description": "作为用户，我想查看系统/业务/互动通知并跳转。",
+      "acceptanceCriteria": [
+        "1:1 还原 notification-list.html 与 notification-detail.html",
+        "未读红点、按时间倒序、部分通知带操作按钮；点击进详情更新已读",
+        "通知类型按颜色与跳转规则区分",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 30,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-060",
+      "title": "app 展商频道页(展商列表 + 展商活动双 Tab)",
+      "description": "作为用户，我想浏览展商与展商现场活动。",
+      "acceptanceCriteria": [
+        "1:1 还原 exhibitor-list.html，顶部双 Tab 展商列表+展商活动共用容器",
+        "展商列表：搜索+分类筛选+卡片(Logo+公司名/简介/展位+导航/分类标签)+结果统计+成为展商浮动入口，仅展示审核通过+发布开启",
+        "展商活动 Tab：独立卡片流+搜索，仅展示审核通过+已开启，前台不展示状态文字，不报名不购票校验",
+        "发布活动入口仅对已登录+已绑定展商主体+展商权限用户显示",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 31,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-061",
+      "title": "app 展商详情页",
+      "description": "作为用户，我想查看展商信息与现场活动。",
+      "acceptanceCriteria": [
+        "1:1 还原 exhibitor-detail.html；公司头部(Logo/名称/分类/展馆位置/展位+导航)",
+        "双 Tab：展商信息(视频/简介/官网/联系方式，有值则展示无值则隐藏)+现场活动(无活动则隐藏该 Tab)",
+        "底部收藏+发邮件(未配邮箱提示展商暂未设置邮箱)+留言；仅审核通过+发布开启可访问",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 32,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-062",
+      "title": "app 展商活动管理页(移动)",
+      "description": "作为展商账号，我想在手机端管理我的现场活动列表。",
+      "acceptanceCriteria": [
+        "1:1 还原 exhibitor-manage.html(列表+启停+删除)",
+        "入口仅对已绑定展商主体+展商权限用户显示",
+        "状态仅 待审核/已开启/已关闭/审核驳回；删除建议仅未通过/误建场景开放",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 33,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-063",
+      "title": "app 展商活动编辑页(移动)",
+      "description": "作为展商账号，我想新增/编辑现场活动。",
+      "acceptanceCriteria": [
+        "1:1 还原 exhibitor-activity-edit.html(独立新增/编辑页非浮层)",
+        "可填写标题/简介/起止时间/头图并上传现场图片；提交进主办方审核",
+        "提交后归属当前展商主体不可转移",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 34,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-065",
+      "title": "app 合作入口页",
+      "description": "作为用户，我想从合作入口页进入四类申请。",
+      "acceptanceCriteria": [
+        "1:1 还原 cooperation.html(聚合 4 入口，支持显隐/排序/zh-en 文案)",
+        "每个入口图标+标题+简要说明，点击进对应申请页",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 35,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-066",
+      "title": "app 成为展商申请页",
+      "description": "作为用户，我想提交成为展商申请。",
+      "acceptanceCriteria": [
+        "1:1 还原 exhibitor.html(成为展商申请表)",
+        "字段联系人/手机/邮箱/公司/职位/意向面积/业务方向/留言，必填项前端校验+字段下方错误提示",
+        "提交带 application_type，进入成功态/提示",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 36,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-067",
+      "title": "app 项目路演/新产品/赞助商申请页",
+      "description": "作为用户，我想提交路演、新产品或赞助商申请。",
+      "acceptanceCriteria": [
+        "1:1 还原 roadshow.html、product.html、sponsor.html",
+        "各表单字段按 PRD §3.7.2，必填项前端校验+字段下方错误提示",
+        "提交均带 application_type，进入统一成功态/提示",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 37,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-069",
+      "title": "app 场馆导航页",
+      "description": "作为用户，我想查看场馆地图、设施并导航。",
+      "acceptanceCriteria": [
+        "1:1 还原 venue-nav.html；搜索、馆区/楼层切换、图片地图+热点标记、图例筛选、定位/缩放控件",
+        "馆内设施(含距离+导航)、交通指引、餐饮、周边酒店",
+        "无定位权限仍可浏览不展示我的位置；外部导航按端适配",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 38,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-070",
+      "title": "app 场馆服务页",
+      "description": "作为用户，我想查看餐饮/酒店/展馆服务与快捷入口。",
+      "acceptanceCriteria": [
+        "1:1 还原 venue-service.html(餐饮/周边酒店/展馆服务/快捷入口)",
+        "设施关闭可灰态或不展示(后台配置)",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 39,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-071",
+      "title": "app 我的页(单页多角色态)",
+      "description": "作为用户，我想在我的页看到与我角色匹配的入口。",
+      "acceptanceCriteria": [
+        "1:1 还原 my.html，单页多状态覆盖未登录/观众/嘉宾/展商/工作人员",
+        "登录入口、用户信息卡、消息+通知双卡(待处理数/未读数)",
+        "功能列表：我的日程、我的门票、峰会合作、语言切换(中文/English)、更多峰会、观众邀请(内部，按账号关联显隐)、领奖核验(工作人员)",
+        "展商态展示展商卡：点名称进展商详情，点其他区进展商活动管理",
+        "展商卡补『展位信息(展馆/展位号)』与『布展须知下载/预览』入口；按端适配下载或预览(H5 打开 URL)，文档未配置则入口隐藏或置灰提示『主办方暂未上传布展须知』(对应原始 PRD §3.10.1/§5.3.3，US-117)",
+        "『我的日程』入口按后台『我的日程模块开关』显隐(默认开启)，关闭时不展示该入口(对应原始 PRD §3.3.2)",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 40,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-072",
+      "title": "app 个人资料查看与编辑页",
+      "description": "作为用户，我想查看与编辑资料；嘉宾可设置名片公开。",
+      "acceptanceCriteria": [
+        "1:1 还原 my-profile.html 与 my-profile-edit.html",
+        "字段头像/身份/姓名/单位/职务/手机(脱敏)/邮箱/简介",
+        "仅嘉宾资料编辑页显示 公开我的名片 开关，开启后其名片页展示交换名片按钮关闭则隐藏",
+        "身份标签下拉枚举与 US-020/US-005 identity_tags 统一，采用标准集合(创业者/投资机构/媒体/政府/大企业/高校/观众/其他)，不出现与角色同名的『嘉宾』项；原型 my-profile-edit.html 中『嘉宾/大机构/大学』按标准集合归一(对应原始 PRD §5.1.2)",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 41,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-076",
+      "title": "app 活动管理首页(移动)",
+      "description": "作为活动负责人，我想在手机端管理我负责的活动。",
+      "acceptanceCriteria": [
+        "1:1 还原 activity-manage.html",
+        "入口仅对被配置为活动负责人的用户显示，列表默认只展示本人负责的活动",
+        "数据概览浏览量/报名数/嘉宾数/议程数(无签到数)；报名人数点击进当前活动报名观众视图",
+        "活动报名开关、编辑活动/加嘉宾/加议程、AI 导入、签到码、直播配置入口",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 42,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-077",
+      "title": "app 编辑活动页(移动)",
+      "description": "作为活动负责人，我想编辑活动信息与直播配置。",
+      "acceptanceCriteria": [
+        "1:1 还原 activity-edit.html",
+        "字段头图、分舞台(库中单选)、名称、负责人(用户列表多选≥1)、日期、起止时间、地点、报名上限、前台人数基数、介绍(字数统计)、直播开关、保利威房间号、回放开关、回放链接",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 43,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-078",
+      "title": "app 嘉宾列表与编辑页(移动)",
+      "description": "作为活动负责人，我想管理活动嘉宾。",
+      "acceptanceCriteria": [
+        "1:1 还原 speaker-list.html 与 speaker-edit.html",
+        "嘉宾列表拖动排序/编辑/删除(确认弹层)",
+        "编辑嘉宾头像/姓名/单位/职务/手机/邮箱/简介(字数统计)/排序权重",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 44,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-079",
+      "title": "app 议程列表与编辑页(移动)",
+      "description": "作为活动负责人，我想管理活动议程。",
+      "acceptanceCriteria": [
+        "1:1 还原 agenda-list.html 与 agenda-edit.html",
+        "议程列表时间轴展示/编辑/删除(确认弹层)",
+        "编辑议程标题/时间段/议程分类(库中单选)/关联嘉宾(多选)/描述/上传 BP",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 45,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-080",
+      "title": "app AI 智能导入页(移动)",
+      "description": "作为活动负责人，我想把 Word 转议程初稿并人工校对。",
+      "acceptanceCriteria": [
+        "1:1 还原 ai-import.html",
+        "上传文档识别议程标题/时间段/嘉宾/描述及嘉宾手机号/邮箱，结果进人工校对态",
+        "支持重新识别/逐项编辑/删除/确认导入；确认后按嘉宾联系方式规则建账号",
+        "导入后议程仍需补分类/关联嘉宾/排序",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 46,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-081",
+      "title": "app 活动签到码页(移动)",
+      "description": "作为活动负责人，我想展示活动签到码。",
+      "acceptanceCriteria": [
+        "1:1 还原 checkin-qrcode.html",
+        "展示签到二维码与活动信息，支持分享",
+        "Typecheck 通过",
+        "页面元素/功能点严格基于原型(E:\\AI\\summit_html_codex\\ 下对应 .html)：实现前通读原型，逐区块/控件/状态/交互/文案 1:1 清点还原，不遗漏原型元素、不臆造原型外元素；冲突时布局元素看原型、业务行为看 PRD",
+        "质感达标(详见 docs/design-system-spec.md §8.1)：token 化无裸值、间距取4倍数、含骨架屏/空态/错误态、图片锁比例无CLS、可点元素有按压态、切换有过渡、单位 rpx+边框 px",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 47,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-003",
+      "title": "app-server/ PhalApi 工程底座与统一约定",
+      "description": "作为开发者，我需要 PHP 8.3 + PhalApi 后端底座、统一响应封装、异常处理、MySQL 连接与接口分组目录。",
+      "acceptanceCriteria": [
+        "PhalApi 可启动，健康检查接口返回统一封装结构 {ret,data,msg}",
+        "统一响应封装、统一异常处理、统一日志、请求参数边界校验",
+        "MySQL 连接配置与迁移脚本目录约定就绪",
+        "接口分组目录：auth/cms/activity/ticket/invite/social/cooperation/venue",
+        "PHP 语法检查通过(php -l 无报错)"
+      ],
+      "priority": 48,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-004",
+      "title": "后端鉴权中间件与多语言序列化工具",
+      "description": "作为后端，我需要基于 PhalApi token/session 的鉴权中间件，注入当前 user_id 与 effective_role_code，并提供 {zh,en} 多语言序列化工具。",
+      "acceptanceCriteria": [
+        "鉴权中间件解析 token/session 并注入 user_id 与 effective_role_code，未登录请求对受限接口返回明确错误码",
+        "多语言工具统一序列化 {zh,en} 对象字段",
+        "手机号在需要展示处脱敏",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 49,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-005",
+      "title": "schema：用户域建表",
+      "description": "作为开发者，我需要 user 表作为统一账号主键基础。",
+      "acceptanceCriteria": [
+        "建 user 表：user_id、mobile、email、password_hash、role_codes、effective_role_code、role_source、identity_tags、lang、status、created_at、updated_at",
+        "user_id 为业务主键，mobile 唯一索引作跨端识别键",
+        "迁移脚本可成功执行且可重复执行",
+        "PHP 语法检查通过(php -l 无报错)"
+      ],
+      "priority": 50,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-006",
+      "title": "schema：活动域建表",
+      "description": "作为开发者，我需要活动相关表支撑日程与活动管理。",
+      "acceptanceCriteria": [
+        "建表 activity(含 stage_id、front_base_count、live_room_id、回放字段、signup_status、live_status)、stage(分舞台)、agenda_category、agenda、speaker、activity_owner(负责人多对多)、activity_signup(用户报名)",
+        "可翻译文本字段以 {zh,en} 结构存储",
+        "活动报名状态/用户报名状态/直播状态为独立字段不混用",
+        "迁移脚本可成功执行且可重复执行",
+        "PHP 语法检查通过(php -l 无报错)"
+      ],
+      "priority": 51,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-007",
+      "title": "schema：票务域建表",
+      "description": "作为开发者，我需要票种/门票实例/持票关系三层表支撑多票模型。",
+      "acceptanceCriteria": [
+        "建 ticket_type(含 supplier_ticket_code、default_role_code、theme_colors、name/desc/benefit 的 {zh,en} 文案、enabled)",
+        "建 ticket_instance(ticket_no、ticket_type_id、holder_name、qr_code、start_at、end_at、status)",
+        "建 user_ticket_relation(user_id、ticket_instance_id、bind_status、bind_at)，支持一账号多张门票",
+        "迁移脚本可成功执行且可重复执行",
+        "PHP 语法检查通过(php -l 无报错)"
+      ],
+      "priority": 52,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-008",
+      "title": "schema：邀请域建表",
+      "description": "作为开发者，我需要内部员工关联与邀请记录表。",
+      "acceptanceCriteria": [
+        "建 staff_account_relation(staff_name、department、staff_no、mobile、user_id、status、remark)",
+        "建 invite_record(invite_code、inviter_user_id、is_internal_staff、staff_name、staff_department、page_type、lang、target_page、visit_status、success_at)",
+        "迁移脚本可成功执行且可重复执行",
+        "PHP 语法检查通过(php -l 无报错)"
+      ],
+      "priority": 53,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-009",
+      "title": "schema：展商域建表",
+      "description": "作为开发者，我需要展商主体/活动/展品/申请表，审核与发布状态拆分。",
+      "acceptanceCriteria": [
+        "建 exhibitor(source_exhibitor_id、audit_status、publish_status 双字段、sort_order、bound_user_id、video_url、venue_name、booth_no、setup_guide_doc({zh,en} 文档URL，可空)、website、public_email、qr_code、benefit_list 等)",
+        "建 exhibitor_activity(exhibitor_id、title/summary 的 {zh,en}、cover_image、gallery_images、audit_status、enabled、sort_order、publisher_user_id)",
+        "建 product、exhibitor_application 表",
+        "迁移脚本可成功执行且可重复执行",
+        "PHP 语法检查通过(php -l 无报错)"
+      ],
+      "priority": 54,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-010",
+      "title": "schema：商务连接域建表",
+      "description": "作为开发者，我需要名片/交流意向/名片交换/联系方式授权表。",
+      "acceptanceCriteria": [
+        "建 audience_card(user_id、identity_tags、card_status、publish_status、public_email、allow_message、allow_contact、card_visibility_scope)",
+        "建 intention(交流意向，target_type/target_id、submitter 信息、intention_type、message、process_status)",
+        "建 card_exchange_request(applicant_user_id、target_user_id、status、apply_message、processed_at/by) 与 contact_access(speaker_user_id、viewer_user_id、granted_by_request_id、status)",
+        "迁移脚本可成功执行且可重复执行",
+        "PHP 语法检查通过(php -l 无报错)"
+      ],
+      "priority": 55,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-011",
+      "title": "schema：消息通知/合作/集章/场馆/CMS 域建表",
+      "description": "作为开发者，我需要补齐剩余域的表结构。",
+      "acceptanceCriteria": [
+        "建 notice(通知)、message(联系记录) 表",
+        "建 cooperation_application(统一主表 + application_type + content_payload + 审核/跟进字段)",
+        "建 stamp_record、gift_redeem 表；建 venue_facility、venue_dining、venue_hotel 表",
+        "建 home_config(含 stage 与 基础配置+阶段覆盖 结构、version)",
+        "迁移脚本可成功执行且可重复执行",
+        "建 cooperation_entry_config(合作入口页 4 入口配置：entry_key/显隐/sort_order/跳转链接/图标 + {zh,en} 标题/副标题/帮助文案；可入 home_config/CMS 结构或独立表)",
+        "PHP 语法检查通过(php -l 无报错)"
+      ],
+      "priority": 56,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-103",
+      "title": "schema：补充 user 个人资料字段(姓名/头像/单位/职务/简介)",
+      "description": "作为开发者，我需要在 user 表(或 1:1 user_profile 扩展表)补充个人资料展示字段，支撑完善资料/资料编辑/名片/报名/商务连接列表。补 US-005 user 表仅含账号/角色字段、全工程无任何处存储姓名/头像/单位/职务/简介的缺口(被 US-020/US-036/US-051/US-052/US-053/US-072 等消费)。",
+      "acceptanceCriteria": [
+        "扩展 US-005 的 user 表(或新增 user_profile 1:1 扩展表，user_id 关联)增加字段：real_name(姓名)、avatar_url(头像)、organization(单位)、position(职务)、bio(简介)，均可空",
+        "头像存可访问 URL(对接 US-100 统一上传)；身份标签沿用 US-005 identity_tags 不重复建模",
+        "迁移脚本可成功执行且可重复执行(列已存在则跳过，不破坏 US-005 已建结构)",
+        "PHP 语法检查通过(php -l 无报错)"
+      ],
+      "priority": 57,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-112",
+      "title": "schema：补充活动浏览量(PV)存储 + 统计聚合辅助",
+      "description": "作为开发者，我需要为 activity 补充浏览量(PV)累计存储，支撑 US-031 详情累计PV、US-073 管理概览浏览量与 US-113 运营统计聚合。补 US-006 activity 表无 view_count/浏览记录、全工程无活动PV存储的缺口。",
+      "acceptanceCriteria": [
+        "扩展 US-006 的 activity 表(或新增 activity_view_stat 明细/计数表，activity_id 关联)增加 view_count 累计字段；US-031 进入详情即累加，前台不展示(FR-12)",
+        "报名数/嘉宾数/议程数 统计可由 activity_signup/speaker/agenda 现有结构聚合，无需重复建模",
+        "迁移脚本可成功执行且可重复执行(列已存在则跳过，不破坏 US-006 已建结构)",
+        "PHP 语法检查通过(php -l 无报错)"
+      ],
+      "priority": 58,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-012",
+      "title": "后端角色与权限解析",
+      "description": "作为后端，我需要统一产出 effective_role_code 并执行功能权限校验。",
+      "acceptanceCriteria": [
+        "多来源角色(票种映射/后台指定/内部邀请/展商绑定)按固定优先级 工作人员>展商>嘉宾>观众 产出唯一 effective_role_code",
+        "高阶角色继承低阶基础权限；展商角色需校验展商主体绑定后才开放展商管理",
+        "提供权限校验工具供各接口调用，越权请求返回明确错误码",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过(覆盖角色判定与权限边界)"
+      ],
+      "priority": 59,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-013",
+      "title": "后端第三方适配层与开关",
+      "description": "作为后端，我需要可插拔的第三方适配层与 Mock 兜底。",
+      "acceptanceCriteria": [
+        "为 保利威/票务/老展商同步/短信邮件/滑动验证/第三方登录/Push 推送/微信订阅消息 各建 adapter 接口 + feature flag + Mock 实现",
+        "关闭或未配置时按各模块兜底规则降级，不阻塞主链路",
+        "适配层调用有日志与异常记录",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 60,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-014",
+      "title": "auth API：发送验证码(含滑动验证)",
+      "description": "作为前端，我需要发码接口，并在发码前校验人机滑动验证与频率限制。",
+      "acceptanceCriteria": [
+        "发码前校验滑动验证 token，未通过不发码",
+        "支持手机/邮箱发码，验证码错误/过期/频率超限有明确错误码",
+        "调用短信/邮件适配层(Mock 兜底，开发期可配置固定验证码)",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 61,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-015",
+      "title": "auth API：注册(手机/邮箱)",
+      "description": "作为前端，我需要手机/邮箱注册接口。",
+      "acceptanceCriteria": [
+        "校验手机/邮箱 + 验证码 + 密码必填，校验协议确认",
+        "注册成功创建 user 记录(默认观众角色)并返回用户对象",
+        "重复手机号/邮箱返回明确错误码",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 62,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-016",
+      "title": "auth API：登录与会话",
+      "description": "作为前端，我需要账号密码与短信验证码登录接口并返回 token/session。",
+      "acceptanceCriteria": [
+        "账密登录校验手机/邮箱+密码；短信登录校验手机号+验证码",
+        "登录成功返回 token/session 与用户对象(含 effective_role_code)",
+        "失败返回明确错误码，不泄露敏感信息",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 63,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-017",
+      "title": "auth API：当前用户信息与语言设置",
+      "description": "作为前端，我需要获取当前用户信息与设置语言偏好接口。",
+      "acceptanceCriteria": [
+        "返回 user_id、mobile(脱敏)、email、role_codes、effective_role_code、role_source、identity_tags、lang",
+        "设置语言偏好(zh/en)持久化",
+        "退出登录清理会话",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 64,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-104",
+      "title": "user API：个人资料读取与更新(含嘉宾名片公开开关)",
+      "description": "作为前端，我需要获取与更新个人资料的接口，供 US-020 完善资料、US-072 资料查看/编辑使用，并持久化嘉宾'公开我的名片'开关。补 US-017 仅返回账号/角色字段且无更新能力、全工程无任何资料更新 story 的缺口。",
+      "acceptanceCriteria": [
+        "提供获取个人资料接口：返回 头像/姓名/身份标签/单位/职务/手机(脱敏)/邮箱/简介(在 US-017 基础上补全资料展示字段)",
+        "提供更新个人资料接口：可更新 头像/姓名/单位/职务/邮箱/简介/身份标签；身份标签仅作展示与筛选不改写 effective_role_code(FR-4)",
+        "仅嘉宾可设置'公开我的名片'开关，持久化至 audience_card.publish_status(US-010)；开启后其名片可被 US-048/US-053 读取并展示交换名片入口，关闭则隐藏新申请入口(已同意历史授权默认保持有效)；非嘉宾调用该开关返回明确错误码(FR-26)",
+        "头像经 US-100 统一上传得到 URL 后保存；手机号在返回处脱敏(FR-35)",
+        "更新接口鉴权为本人操作，参数边界校验，错误返回明确错误码不泄露敏感信息",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 65,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-022",
+      "title": "cms API：读取首页配置",
+      "description": "作为前端，我需要首页完整配置接口，支持阶段覆盖与多语言。",
+      "acceptanceCriteria": [
+        "GET /home/config 返回 version/stage/lang/modules/bottomNav，模块含 data 与 overrides",
+        "GET /home/config/{module} 返回单模块配置",
+        "配置缺失按基础配置兜底；支持版本号控制缓存失效",
+        "GET /home/config 响应具备可被 CDN/边缘缓存特性(Cache-Control/ETag/version 头)，与 version 配合实现缓存失效(对应原始 PRD §7『CMS 缓存』；CDN 服务商取 Open Questions 不在本 story 绑定)",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 66,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-023",
+      "title": "cms API：保存首页配置",
+      "description": "作为后台，我需要保存首页配置接口供运营后台调用。",
+      "acceptanceCriteria": [
+        "POST /home/config 保存模块配置与阶段覆盖并刷新 version",
+        "保存时校验必填与多语言结构",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 67,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-030",
+      "title": "activity API：日期/分舞台/活动列表",
+      "description": "作为前端，我需要日程列表所需的日期、分舞台与活动列表接口。",
+      "acceptanceCriteria": [
+        "返回日期列表、已启用分舞台列表(按排序)、活动列表",
+        "活动含 signup_status、user_signup_status、live_status、live_room_id、front_base_count、register_count 与前台显示人数",
+        "前台报名人数口径 = 活动基数 + 报名数；浏览量不在前台返回展示位",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 68,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-031",
+      "title": "activity API：活动详情",
+      "description": "作为前端，我需要活动详情接口含议程、嘉宾、报名观众与浏览量累计。",
+      "acceptanceCriteria": [
+        "返回活动基础信息、议程列表、嘉宾列表、报名观众列表、直播房间号",
+        "进入详情累计浏览量 PV",
+        "报名观众仅返回已填写姓名的报名用户",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 69,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-032",
+      "title": "activity API：报名提交与我的日程",
+      "description": "作为前端，我需要报名提交(含购票校验)与我的日程接口。",
+      "acceptanceCriteria": [
+        "报名提交前校验购票状态：未购票返回需购票标识；已购票完成报名并加入我的日程",
+        "我的日程返回用户已报名活动列表(时间/日期/地点/状态/直播信息)",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 70,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-038",
+      "title": "ticket API：票种配置与票面视觉读取",
+      "description": "作为前端，我需要票种配置与第三方映射兜底接口。",
+      "acceptanceCriteria": [
+        "返回票种名称/说明/权益({zh,en})、票面主色/渐变/文字色、默认角色映射",
+        "第三方票种标识未映射时返回默认票面标识并记录异常映射",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 71,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-039",
+      "title": "ticket API：我的门票与购票校验",
+      "description": "作为前端，我需要我的门票多票列表与购票状态校验接口。",
+      "acceptanceCriteria": [
+        "按用户持票关系返回名下全部门票实例，按实例逐张不以票种去重",
+        "排序按进行中/有效优先再按开始时间；含票号/二维码/有效期/持票人/关联票种",
+        "提供购票状态校验接口供报名链路使用",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 72,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-040",
+      "title": "ticket API：集章与礼品核验发放",
+      "description": "作为前端，我需要集章记录、兑换码与礼品核验发放(防重)接口。",
+      "acceptanceCriteria": [
+        "集章记录与进度查询；每个展台仅可打卡一次；集齐生成兑换码+二维码",
+        "礼品核验返回用户/兑换码/集章进度/打卡记录/是否已发放",
+        "确认发放记录时间与状态；无效/不足/已发放禁止重复发放",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 73,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-044",
+      "title": "invite API：员工关联状态与邀请生成",
+      "description": "作为前端，我需要内部员工关联状态查询与邀请生成接口。",
+      "acceptanceCriteria": [
+        "查询当前账号是否命中内部员工关联(控制入口显隐)",
+        "邀请生成接口接收页面类型/语种/跳转页面/备注并返回邀请链接与二维码内容(二维码内容=邀请链接)",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 74,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-045",
+      "title": "invite API：我的邀请记录与归因",
+      "description": "作为前端，我需要邀请记录查询与归因接口。",
+      "acceptanceCriteria": [
+        "返回本人邀请记录(归因字段：是否内部员工/姓名/部门/页面类型/语种/跳转页面/被邀请状态/成功时间)",
+        "被邀请状态：未访问/已访问/已注册成功；邀请成功=通过该链接完成有效注册或绑定",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 75,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-048",
+      "title": "social API：名片读取",
+      "description": "作为前端，我需要观众/嘉宾名片读取接口含公开控制。",
+      "acceptanceCriteria": [
+        "返回名片头部/简介/参与议程/标签，含名片公开状态、允许留言、公开邮箱等控制字段",
+        "仅返回已报名注册+已填姓名+允许对外展示名片的用户；关闭名片不可查看",
+        "嘉宾名片返回名片交换状态与(同意后)完整联系方式",
+        "按 card_visibility_scope 区分名片可见性四态：已公开(列表/详情均展示)、仅报名可见(仅对已登录的峰会注册用户展示)、不公开/已禁用(均不展示不可访问)(对应原始 PRD §3.8.7)",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 76,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-049",
+      "title": "social API：交流意向提交与收藏",
+      "description": "作为前端，我需要交流意向提交(进处理池)与收藏接口。",
+      "acceptanceCriteria": [
+        "交流意向提交记录目标对象/类型与提交人信息/留言/交流目的，进后台处理池",
+        "收藏/取消收藏嘉宾或用户",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 77,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-050",
+      "title": "social API：名片交换申请",
+      "description": "作为前端，我需要名片交换发起/撤回/同意/拒绝接口与授权生成。",
+      "acceptanceCriteria": [
+        "仅可向已公开名片嘉宾发起；状态 待处理/已同意/已拒绝/已撤回",
+        "嘉宾同意后生成 contact_access 长期授权，申请人可查看嘉宾完整联系方式(不做字段级部分公开)",
+        "我发出的申请状态以嘉宾名片页为主+结果走通知；别人发我的申请仅嘉宾可见",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 78,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-055",
+      "title": "social/notify API：联系记录与通知",
+      "description": "作为前端，我需要联系记录与通知列表/详情接口。",
+      "acceptanceCriteria": [
+        "联系记录列表(搜索+全部/嘉宾/观众/名片申请 Tab+状态+倒序)与详情；嘉宾额外承载别人发来的交换名片申请",
+        "通知列表(未读红点+按时间倒序+部分带操作)与详情，进详情更新已读",
+        "通知类型区分(议程/报名/直播/门票/邀请/连接/名片申请/系统公告)与跳转",
+        "提供 未读通知数 与 联系记录待处理数 的统一计数聚合接口(单一口径)，供 app『我的』页双卡角标(US-071)与通知红点统一读取，避免各端角标不一致(对应原始 PRD §3.9.5)",
+        "联系记录列表项返回 联系方式类型 字段(对应原始 PRD §3.9.1)",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 79,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-102",
+      "title": "social API：商务连接互动埋点与 KPI 数据源(含展商收藏)",
+      "description": "作为后端，我需要记录商务连接互动事件(名片曝光/发邮件点击/收藏)并提供 KPI 聚合数据源，供 US-099 数据看板与 M5 指标消费(对应 PRD US-ADM-009、§十 M5)。补 social API(US-048~050、US-055)只读名片/交流意向/收藏(嘉宾·用户)/联系记录、无曝光与发邮件点击埋点、无展商收藏、无 KPI 聚合的缺口。",
+      "acceptanceCriteria": [
+        "提供互动埋点记录接口：名片曝光(进 contact-card/audience-card 计一次)、发邮件点击、收藏/取消收藏，写入互动事件表(补 US-010/US-011 未含的 favorite/interaction_event 表)",
+        "收藏能力扩展至展商主体(补 US-049 仅覆盖嘉宾/观众、US-058 展商详情底部收藏无后端的缺口)，收藏对象类型区分 嘉宾/观众/展商",
+        "提供商务连接 KPI 聚合查询接口：名片曝光/收藏/发邮件点击/交流意向提交/被转达(取 US-093 状态)/有效对接，供 US-099 数据看板读取",
+        "埋点写入幂等且不阻塞主链路，异常仅记日志不影响前台交互；曝光按会话/时间窗去重避免刷量",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 80,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-058",
+      "title": "exhibitor API：展商列表与详情",
+      "description": "作为前端，我需要展商列表与详情接口，按审核+发布过滤。",
+      "acceptanceCriteria": [
+        "列表仅返回 审核通过+前台发布开启 的展商，支持搜索与分类筛选，按展示排序值",
+        "详情返回公司头部/视频/简介/官网/联系方式等，可选字段有值则返回无值则不返回",
+        "仅对『已绑定本展商主体+具备展商权限』的本人，详情额外返回 布展须知下载链接(setup_guide_doc) 与 展位信息(venue_name/booth_no)；非展商用户不返回下载入口(FR-24 一账号一主体)；文档未配置则不返回该入口(对应 US-117 §5.3.3/§6.3)",
+        "下架/审核失效的展商详情不可访问",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 81,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-059",
+      "title": "exhibitor API：展商活动列表与管理",
+      "description": "作为前端，我需要展商活动列表/详情读取与展商侧活动管理接口。",
+      "acceptanceCriteria": [
+        "展商活动列表仅返回 审核通过+已开启，前台不返回状态文字，不含报名/购票字段",
+        "展商活动管理 CRUD：仅已绑定展商主体+展商权限可操作，一账号绑定一展商主体不跨主体",
+        "新建活动进审核(待审核/已开启/已关闭/审核驳回)，审核通过后可开关启停",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 82,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-064",
+      "title": "cooperation API：统一申请提交",
+      "description": "作为前端，我需要统一合作申请提交接口。",
+      "acceptanceCriteria": [
+        "统一主表+application_type+content_payload 存储不同类型扩展字段",
+        "返回提交记录；审核/跟进状态用字典(待处理/跟进中/已通过/未通过/已关闭)",
+        "同一用户可多次提交(频次由后台配置)",
+        "提供合作入口页(cooperation.html)4 入口配置只读接口：返回各入口 显隐/sort_order/跳转链接/图标 + {zh,en} 标题/副标题/帮助文案，供 US-065 前台渲染(对应原始 PRD §3.7.1)",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 83,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-068",
+      "title": "venue API：场馆数据读取",
+      "description": "作为前端，我需要场馆馆区/楼层/设施/餐饮/酒店读取接口。",
+      "acceptanceCriteria": [
+        "返回馆区/楼层/地图底图/设施点位/餐饮/酒店(含 zh/en、营业状态、坐标、导航目标)",
+        "设施关闭可返回灰态标识",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 84,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-073",
+      "title": "activity-mgmt API：管理首页概览与负责人过滤",
+      "description": "作为前端，我需要活动管理首页数据概览接口并按负责人过滤。",
+      "acceptanceCriteria": [
+        "仅被配置为至少 1 个活动负责人的用户可访问，列表默认只返回本人负责的活动",
+        "数据概览返回浏览量/报名数/嘉宾数/议程数(无签到数)",
+        "报名人数项指向当前活动报名观众视图",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 85,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-074",
+      "title": "activity-mgmt API：活动/嘉宾/议程 CRUD",
+      "description": "作为前端，我需要活动、嘉宾、议程的增删改与分舞台/议程分类读取接口。",
+      "acceptanceCriteria": [
+        "活动 CRUD：分舞台单选、负责人多选≥1、前台人数基数、直播开关/房间号/回放配置",
+        "嘉宾 CRUD+排序、议程 CRUD(分类单选/关联嘉宾多选)",
+        "分舞台与议程分类按已启用+排序返回供下拉",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 86,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-075",
+      "title": "activity-mgmt API：AI 导入解析与嘉宾建账号",
+      "description": "作为前端，我需要 AI 导入解析(Mock 适配)与确认导入建嘉宾账号接口。",
+      "acceptanceCriteria": [
+        "上传文档经适配层解析返回议程标题/时间段/嘉宾/描述及嘉宾手机号/邮箱(Mock 兜底)",
+        "结果为人工校对态，确认导入前不写正式议程",
+        "确认导入后嘉宾有手机或邮箱则建嘉宾账号并关联，均缺失则仅建资料",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 87,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-100",
+      "title": "common API：文件/图片上传服务(适配层 + Mock)",
+      "description": "作为前后端，我需要统一的文件/图片上传接口，供头像、CMS 图片、展商图片/视频、嘉宾头像、活动头图等上传并返回可访问 URL(对应 FR-9，被 US-020/US-063/US-072/US-078/US-084/US-085 等上传场景复用)。",
+      "acceptanceCriteria": [
+        "提供统一上传接口，校验类型(PNG/JPG/SVG/WEBP)与大小(≤5MB)，返回可访问 URL",
+        "经存储适配层(对象存储/CDN)+ feature flag + Mock(开发期本地或占位 URL)实现，凭证缺失不阻塞主链路",
+        "上传失败返回明确错误码；记录上传日志与异常",
+        "供 app/ 头像与展商/活动图片、app-admin/ CMS 图片上传等场景统一调用",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 88,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-101",
+      "title": "notify API：站内通知创建/发送与业务事件触发",
+      "description": "作为后端，我需要站内通知的创建/发送接口与业务事件触发机制，并对接 Push/微信订阅消息/短信推送适配层(Mock 兜底)，供 admin 通知推送(US-097)调用、被 US-055/US-057 读取消费。",
+      "acceptanceCriteria": [
+        "提供站内通知创建/发送接口供 admin 通知推送(US-097)调用：类型/标题/内容/跳转/目标页/发送对象/发送时间/是否已发送",
+        "业务事件自动生成站内通知：报名结果/直播开始/门票/邀请成功(US-045)/交流意向被转达/名片交换结果(US-050、US-094)/系统公告",
+        "系统推送(Push/微信订阅消息/短信)经适配层 + feature flag + Mock 实现，未配置时仅写站内通知不阻塞主链路(建议同步在 US-013 适配层清单补充 Push/微信订阅消息 通道)",
+        "通知写入后可被 US-055 读取接口与 US-057 列表消费，区分通知类型(议程/报名/直播/门票/邀请/连接/名片申请/系统公告)与跳转",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 89,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-113",
+      "title": "stats API：运营数据统计聚合(活动统计 + 邀请转化)",
+      "description": "作为后端，我需要面向 admin 数据看板的统计聚合接口，产出 活动统计(浏览量/报名数/嘉宾数/议程数，跨全部活动) 与 邀请转化(总量/各状态计数/转化率) 聚合数据，供 US-099 数据看板读取。补 US-099 仅前端验收、US-073 仅按负责人过滤的概览、US-110 仅邀请明细/导出、全工程无 admin 级 活动统计+邀请转化 聚合后端 story 的缺口(商务连接 KPI 已由 US-102 覆盖)。",
+      "acceptanceCriteria": [
+        "活动统计聚合：跨全部活动汇总 浏览量(读 US-112 view_count)/报名数/嘉宾数/议程数，支持按活动/分舞台/时间维度筛选，区别于 US-073 仅本人负责活动",
+        "邀请转化聚合：邀请总量与 未访问/已访问/已注册成功 各状态计数及转化率(数据源 invite_record/staff_account_relation，与 US-110 全量记录口径一致)",
+        "数据看板读取整合口径：商务连接 KPI 走 US-102 聚合接口、活动统计与邀请转化走本接口，US-099 据此渲染(对应 §十 M2/M5)",
+        "仅只读聚合不含写；鉴权为后台运营；查询有分页/缓存考量，异常仅记日志不阻塞主链路",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 90,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-082",
+      "title": "admin API：后台登录与 RBAC",
+      "description": "作为后端，我需要后台登录与基于角色的菜单/操作权限接口。",
+      "acceptanceCriteria": [
+        "后台账号登录返回 token 与权限范围(菜单级+按钮级)",
+        "按角色/权限范围控制可访问资源，越权返回明确错误码",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 91,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-105",
+      "title": "config API：分舞台与议程分类管理（CRUD）",
+      "description": "作为后端，我需要分舞台(stage)与议程分类(agenda_category)的增删改查接口，供 admin US-086 配置，并被 US-074 活动管理与 app/ 端筛选下拉(US-033/079)读取。补 schema US-006 已建表、US-074 仅读下拉、全工程无分舞台/议程分类写后端 story 的缺口。",
+      "acceptanceCriteria": [
+        "分舞台 CRUD：名称{zh,en}/排序/显隐/备注/启停；删除前校验是否被活动引用",
+        "议程分类 CRUD：名称{zh,en}/排序/显隐/启停",
+        "列表按 启用+排序 返回供 app/ 筛选标签与表单下拉(US-033/074/079)复用",
+        "写操作鉴权为后台运营；参数边界校验，错误返回明确错误码",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 92,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-106",
+      "title": "ticket admin API：票种配置写与异常映射查询",
+      "description": "作为后端，我需要票种(ticket_type)配置写接口与第三方供应商映射/异常映射查询，供 admin US-087 配置，被 US-038 票面读取与购票校验链路消费。补 US-038 仅读、全工程无票种/映射写后端 story 的缺口。",
+      "acceptanceCriteria": [
+        "票种 CRUD：名称{zh,en}、编码、供应商内部标识(必填)、说明/权益{zh,en}、票面主色/渐变起止/文字色/角标色、默认角色映射、启用开关",
+        "供应商标识↔票种映射写入；异常映射记录查询接口(供 US-087 查看、US-038 兜底来源)",
+        "写操作鉴权为后台运营；参数边界校验，错误返回明确错误码",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 93,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-107",
+      "title": "exhibitor admin API：展商主体/申请审核/账号绑定/活动审核/一键同步（写）",
+      "description": "作为后端，我需要展商运营的全部写能力：主体管理(审核+发布双字段/推荐位/排序/绑定)、申请审核(通过建唯一账号↔主体绑定)、展商活动审核(状态机)、老系统一键同步(经 US-013 适配层+同步日志)，供 admin US-088/089/090/091，并驱动 US-058/059 前台只读过滤。补这些运营写操作无任何后端 story 的缺口。",
+      "acceptanceCriteria": [
+        "展商主体写：audit_status+publish_status 双字段、推荐位、排序、多语言、导航补充、官网/视频/二维码/联系方式、权益文案列表、bound_user_id、布展须知文档 setup_guide_doc({zh,en} 文档URL，经 US-100 上传)、展位信息 venue_name/booth_no",
+        "展商申请审核写：状态+驳回原因；通过后建立 用户账号↔展商主体 唯一绑定(一账号一主体，不跨主体/不转移)",
+        "展商活动审核写：待审核/已开启/已关闭/审核驳回 状态流转；审核通过+已开启才进前台候选(US-059 过滤)",
+        "老展商一键同步：经 US-013 适配层映射 source_exhibitor_id，处理空值/图片/多语言/状态转换，记录同步日志，失败不影响前台已有数据",
+        "写操作鉴权为后台运营；与 US-064/US-089「成为展商申请来源对齐」口径一并落地",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 94,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-108",
+      "title": "cooperation admin API：合作申请处理（审核/分配跟进/状态/日志）",
+      "description": "作为后端，我需要合作申请的运营处理写接口，供 admin US-092。补 US-064 仅 C 端提交、全工程无审核/分配/跟进/操作日志写后端 story 的缺口。",
+      "acceptanceCriteria": [
+        "按 application_type 列表+筛选(类型/时间/姓名/手机/公司/状态/跟进人)读取与详情",
+        "审核状态写(待处理/跟进中/已通过/未通过/已关闭)、分配跟进人、备注/跟进记录、操作日志、首次/最近联系时间",
+        "写操作鉴权为后台运营；参数边界校验，错误返回明确错误码",
+        "合作入口配置写接口：保存 4 入口的 显隐/排序/跳转/图标/zh-en 文案，供 US-092 后台管理与 US-064 前台读取(对应原始 PRD §3.7.1)",
+        "PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 95,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-109",
+      "title": "social admin API：交流意向处理池 + 联系能力统一配置",
+      "description": "作为后端，我需要交流意向(intention)的运营处理写接口与联系能力统一配置写接口，供 admin US-093。补 US-049 仅 C 端提交意向、全工程无处理(分配/转达/关闭)与联系能力配置写后端 story 的缺口(名片交换处理已由 US-050 覆盖)。",
+      "acceptanceCriteria": [
+        "交流意向处理池：筛选(时间/目标/类型/提交人/公司/状态/跟进人)读取+详情",
+        "处理写：分配跟进人、状态(待处理/已转达/已完成/已关闭)、记录转达时间/备注/关闭原因；「被转达」可触发 US-101 通知并作为 US-102 KPI 数据源",
+        "联系能力统一配置写：是否公开邮箱/允许留言/允许展示名片/身份标签/所属主体/关联活动展商(写入 audience_card 等)",
+        "写操作鉴权为后台运营；PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 96,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-110",
+      "title": "invite admin API：内部员工账号关联写 + 邀请记录全量查询/导出",
+      "description": "作为后端，我需要内部员工账号关联(staff_account_relation)写接口与邀请记录全量查询/导出接口，供 admin US-095/096。补 US-044 仅读关联状态、US-045 仅『我的』邀请记录、全工程无运营关联写与全量/导出后端 story 的缺口。",
+      "acceptanceCriteria": [
+        "内部员工关联写：员工姓名/部门/工号(可选)/绑定手机号/统一 user_id/状态/备注；手机号为过渡键最终回写 user_id；关联控制 app/ 端 US-044/046 邀请入口显隐与归因",
+        "邀请记录全量查询(不受单邀请人限制)+筛选(成功时间/发起时间/邀请人账号/是否内部员工/姓名/部门/页面类型/语种/被邀请状态)",
+        "按筛选导出(格式取 Open Questions §6 口径)",
+        "写操作鉴权为后台运营；PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 97,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-111",
+      "title": "venue admin API：场馆配置写（馆区/楼层/底图/点位/图例/排序 + 餐饮/酒店）",
+      "description": "作为后端，我需要场馆数据写接口，供 admin US-098，并驱动 US-068 前台只读。补 US-068 仅读、全工程无场馆配置写后端 story 的缺口。",
+      "acceptanceCriteria": [
+        "馆区/楼层/地图底图/设施点位/区域高亮/图例/排序 写入；餐饮/酒店单独维护(写)",
+        "设施营业状态/灰态可配置；写入实时生效(版本/缓存失效与 US-068 读取一致)",
+        "多语言{zh,en}录入；底图/点位图标经 US-100 统一上传得 URL",
+        "写操作鉴权为后台运营；PHP 语法检查通过(php -l 无报错)",
+        "Tests 通过"
+      ],
+      "priority": 98,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-002",
+      "title": "app-admin/ 桌面后台工程底座初始化",
+      "description": "作为开发者，我需要 Vue3 + Vite + Naive UI 2 + Pinia + vue-router 4 + TS strict 的桌面后台底座。",
+      "acceptanceCriteria": [
+        "tsconfig 开启 strict，工程可 dev 启动",
+        "布局范式：左侧可折叠菜单 + 顶栏(用户/语言/登出) + 内容区(面包屑)",
+        "集成 Pinia、vue-router 4(含路由守卫骨架)、统一请求层(token 注入、401 跳登录、错误 message)、Naive UI 全局 Provider(message/dialog/notification/loadingBar)",
+        "共享 app/ 同源品牌 token(色彩/字阶/间距/圆角)，通过 Naive UI themeOverrides 注入主色 #4f46e5 等，保持与 C 端品牌一致；详见 docs/design-system-spec.md",
+        "通用业务组件：DataTable(分页/排序/筛选)、FilterBar、FormDrawer、ConfirmDialog、StatusTag、BilingualInput(zh/en 双语录入)、Skeleton/空态/错误态封装",
+        "部署配置面向 admin-summit.hc-cup.com(base path、环境变量)",
+        "Typecheck 通过"
+      ],
+      "priority": 99,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-083",
+      "title": "admin 登录页 + 路由守卫 + 菜单框架",
+      "description": "作为运营，我想登录后台并按权限看到对应菜单。",
+      "acceptanceCriteria": [
+        "登录页+路由守卫，401 跳登录，登出清态",
+        "按权限渲染左侧菜单与按钮；面包屑导航",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 100,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-084",
+      "title": "admin 首页 CMS-阶段/Hero/快捷入口配置",
+      "description": "作为运营，我想配置首页阶段、Hero 与快捷入口并实时生效。",
+      "acceptanceCriteria": [
+        "阶段配置(promotion/recruitment/sprint+生效时间+备注)",
+        "Hero 基础配置+阶段覆盖(富文本/日期/地点/背景/CTA)；快捷入口增删/排序/显隐/图标/链接",
+        "展示文案 zh/en 双语录入；图片上传(PNG/JPG/SVG/WEBP≤5MB)生成 CDN URL；保存刷新 version",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 101,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-085",
+      "title": "admin 首页 CMS-内容模块配置",
+      "description": "作为运营，我想配置首页其余内容模块。",
+      "acceptanceCriteria": [
+        "配置峰会亮点/影响力/活动 Tab/嘉宾/媒体报道/荣誉赞助(含多端 Logo 缩放)/合作伙伴/AI 浮球/领票通知横幅/底部导航",
+        "支持基础配置+阶段覆盖、显隐、排序、zh/en 双语、图片上传",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 102,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-086",
+      "title": "admin 分舞台与议程分类管理",
+      "description": "作为运营，我想维护分舞台与议程分类。",
+      "acceptanceCriteria": [
+        "分舞台新增/编辑/排序/启停(名称 zh-en、排序、显隐、备注)",
+        "议程分类新增/编辑/排序/启停",
+        "配置驱动 app 端筛选标签与表单下拉",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 103,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-087",
+      "title": "admin 票种配置与第三方映射",
+      "description": "作为运营，我想配置票种、票面视觉与供应商映射。",
+      "acceptanceCriteria": [
+        "票种字段名称(zh/en)、编码、供应商内部标识(必填)、说明/权益(zh/en)、票面主色/渐变起止/文字色/角标色、默认角色映射、启用开关",
+        "可查看异常映射记录",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 104,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-088",
+      "title": "admin 展商主体管理",
+      "description": "作为运营，我想管理展商主体与前台发布。",
+      "acceptanceCriteria": [
+        "展商主体字段：审核状态+前台发布状态双字段、推荐位、排序、多语言、导航补充、官网/视频/二维码/联系方式、权益文案列表、绑定用户账号、布展须知文档(setup_guide_doc 多语言上传)、展位信息(展馆 venue_name/展位号 booth_no)",
+        "列表筛选与编辑；前台展示条件=审核通过+发布开启",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 105,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-089",
+      "title": "admin 展商申请审核与账号绑定",
+      "description": "作为运营，我想审核展商申请并建立账号绑定。",
+      "acceptanceCriteria": [
+        "审核字段申请人/手机/邮箱/公司/职位/意向面积/业务方向/留言+审核状态+驳回原因",
+        "通过后建立 用户账号↔展商主体 唯一绑定(一账号一主体)",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 106,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-090",
+      "title": "admin 老展商一键同步与同步日志",
+      "description": "作为运营，我想从老系统一键同步展商资料。",
+      "acceptanceCriteria": [
+        "一键同步经适配层映射 source_exhibitor_id 为新后台标准字段，处理空值/图片/多语言/状态转换",
+        "记录同步日志与结果提示；同步失败不影响前台已有数据",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 107,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-091",
+      "title": "admin 展商活动审核",
+      "description": "作为运营，我想审核展商提交的现场活动。",
+      "acceptanceCriteria": [
+        "列表+详情，状态 待审核/已开启/已关闭/审核驳回，支持通过/驳回(驳回原因)与启停",
+        "审核通过+已开启才进入前台展示候选",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 108,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-092",
+      "title": "admin 合作申请管理",
+      "description": "作为运营，我想统一处理各类合作申请。",
+      "acceptanceCriteria": [
+        "按 application_type 区分；列表筛选(类型/时间/姓名/手机/公司/状态/跟进人)",
+        "详情展示原始表单+审核状态+备注+跟进记录+操作日志；分配跟进人、记录首次/最近联系时间",
+        "合作入口页配置：管理 4 入口(成为展商/项目路演/新产品/赞助商)的 显示开关/排序值/跳转链接/图标 + zh-en 标题/副标题/帮助文案(对应原始 PRD §3.7.1)",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 109,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-093",
+      "title": "admin 交流意向处理池",
+      "description": "作为运营，我想承接并处理交流意向。",
+      "acceptanceCriteria": [
+        "处理池列表筛选(时间/目标/类型/提交人/公司/状态/跟进人)与详情",
+        "分配跟进人，状态 待处理/已转达/已完成/已关闭，记录转达时间/备注/关闭原因",
+        "联系能力统一配置(是否公开邮箱/允许留言/允许展示名片/身份标签/所属主体/关联活动展商)",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 110,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-094",
+      "title": "admin 名片交换申请管理",
+      "description": "作为运营/嘉宾侧，我想处理名片交换申请。",
+      "acceptanceCriteria": [
+        "查看交换名片申请列表并执行同意/拒绝",
+        "同意自动生成联系方式查看授权(长期有效)；嘉宾关闭名片隐藏新申请入口，已同意历史授权默认保持有效除非手动撤销",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 111,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-095",
+      "title": "admin 内部员工账号关联管理",
+      "description": "作为运营，我想维护内部员工与前台账号关联。",
+      "acceptanceCriteria": [
+        "字段员工姓名/部门/工号(可选)/绑定手机号/统一 user_id/状态/备注",
+        "手机号为过渡键，最终回写 user_id；关联控制 app 端观众邀请入口显隐与归因",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 112,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-096",
+      "title": "admin 观众邀请记录(全量/筛选/导出)",
+      "description": "作为运营，我想查看全量邀请记录并导出。",
+      "acceptanceCriteria": [
+        "全量记录列表(不受单邀请人限制)，筛选成功时间/发起时间/邀请人账号/是否内部员工/姓名/部门/页面类型/语种/被邀请状态",
+        "运营动作：查看详情、复制邀请链接、重新生成二维码、按筛选导出",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 113,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-097",
+      "title": "admin 通知推送管理",
+      "description": "作为运营，我想发站内通知与系统推送。",
+      "acceptanceCriteria": [
+        "区分站内通知与系统推送(Push/订阅消息/短信)",
+        "配置类型/标题/内容/跳转/目标页/发送时间/发送对象/是否已发送",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 114,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-098",
+      "title": "admin 场馆配置管理",
+      "description": "作为运营，我想维护场馆地图与设施数据。",
+      "acceptanceCriteria": [
+        "维护馆区/楼层/地图底图/设施点位/区域高亮/图例/排序",
+        "餐饮与酒店单独维护列表，支持快速更新实时生效",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 115,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-099",
+      "title": "admin 数据统计看板",
+      "description": "作为运营，我想查看核心运营统计。",
+      "acceptanceCriteria": [
+        "活动统计(浏览量/报名数/嘉宾数/议程数)、邀请转化",
+        "商务连接 KPI(名片曝光/收藏/发邮件点击/交流意向提交/被转达/有效对接)",
+        "Typecheck 通过",
+        "质感达标(详见 docs/design-system-spec.md §8.2)：共享品牌 token+Naive UI themeOverrides、无裸值、含 loading/空态/错误态、表格与表单校验交互一致",
+        "使用 agent-browser 在浏览器中验证"
+      ],
+      "priority": 116,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    },
+    {
+      "id": "US-117",
+      "title": "展商布展须知文档配置与下载 + 展位信息查看",
+      "description": "作为展商账号，我想在『我的-展商卡』查看展位信息并下载主办方提供的布展须知文档；作为运营，我想在展商后台为展商配置布展须知文档。补 原始业务 PRD §5.3.3(展商权益『展商管理后台→查看展位信息、下载布展须知』)、§3.10.1(my.html 展商卡『布展须知入口』)、§5.2 功能权限矩阵(『布展须知下载』展商可见)、§6.3 展商参展流程(『获取展位信息→下载布展须知』)四处明确要求，但结构化 PRD 与 prd.json(US-009 展商 schema、US-071 我的页展商卡、US-088/US-107 展商后台、US-058 展商详情接口)全程遗漏、grep 确认『布展须知/展位信息』在 prd.json 0 命中的缺口。",
+      "acceptanceCriteria": [
+        "schema 并入 US-009：exhibitor 表增加 setup_guide_doc({zh,en} 文档 URL，可空) 字段；展位信息复用 US-009 已有 venue_name/booth_no 不重复建模；文档经 US-100 统一上传得可访问 URL",
+        "后端写并入 US-088/US-107：运营可为展商主体配置/更新布展须知文档(上传 PDF/图片，多语言)与展位信息，鉴权为后台运营，无需新增独立后端 story",
+        "前台读经 exhibitor API(US-058)：仅对『已绑定该展商主体 + 具备展商权限』的本人返回布展须知下载链接与展位信息(展馆/展位号)；非展商用户不返回下载入口(FR-24 一账号一主体)",
+        "前台展示落在 US-071 我的页展商卡：补『展位信息(展馆/展位号)』与『布展须知下载/预览』入口；点击按端适配下载或预览文档(H5 主链路打开 URL)",
+        "文档未配置时入口隐藏或置灰提示『主办方暂未上传布展须知』，不阻塞展商卡其他功能；多语言{zh,en}缺失回退中文(FR-36)",
+        "展位费缴纳为外部线下流程，不在本期范围(同 Non-Goals 第三方依赖口径)，本 story 不含支付能力",
+        "Typecheck 通过；涉及后端字段与接口部分 PHP 语法检查通过(php -l 无报错)",
+        "页面元素/功能点严格基于原型：布展须知入口与展商卡片见 E:\\AI\\summit_html_codex\\my.html，展位信息见 exhibitor-detail.html；按其元素 1:1 还原，不臆造原型外元素",
+        "使用 agent-browser 在浏览器中验证(展商态 my.html 展商卡布展须知入口与下载)"
+      ],
+      "priority": 117,
+      "passes": true,
+      "blocked": false,
+      "notes": "",
+      "retryCount": 0
+    }
+  ]
+}

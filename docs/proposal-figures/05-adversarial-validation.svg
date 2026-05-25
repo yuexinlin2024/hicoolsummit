@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<rect width="900" height="460" fill="#ffffff"/>
+<text x="450" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">对抗式双角色验证架构</text>
+<rect x="330" y="60" width="240" height="50" rx="10" fill="#1a56db"/>
+<text x="450" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">编排引擎 (Ralph)</text>
+<rect x="60" y="180" width="300" height="230" rx="12" fill="#f0f5ff" stroke="#1a56db" stroke-width="2"/>
+<text x="210" y="210" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a56db">开发智能体</text>
+<text x="210" y="232" text-anchor="middle" font-size="11" fill="#6b7280">独立 LLM 进程 · 隔离上下文</text>
+<circle cx="90" cy="252" r="4" fill="#1a56db"/>
+<text x="102" y="256" font-size="12" fill="#1f2937">读取 PRD 与验证反馈</text>
+<circle cx="90" cy="280" r="4" fill="#1a56db"/>
+<text x="102" y="284" font-size="12" fill="#1f2937">实现单个 User Story</text>
+<circle cx="90" cy="308" r="4" fill="#1a56db"/>
+<text x="102" y="312" font-size="12" fill="#1f2937">运行质量检查 (lint/test)</text>
+<circle cx="90" cy="336" r="4" fill="#1a56db"/>
+<text x="102" y="340" font-size="12" fill="#1f2937">提交代码 · 更新任务状态</text>
+<circle cx="90" cy="364" r="4" fill="#1a56db"/>
+<text x="102" y="368" font-size="12" fill="#1f2937">输出知识积累日志</text>
+<rect x="540" y="180" width="300" height="230" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="690" y="210" text-anchor="middle" font-size="16" font-weight="bold" fill="#dc2626">验证智能体</text>
+<text x="690" y="232" text-anchor="middle" font-size="11" fill="#6b7280">独立 LLM 进程 · 隔离上下文</text>
+<circle cx="570" cy="252" r="4" fill="#dc2626"/>
+<text x="582" y="256" font-size="12" fill="#1f2937">读取 progress.txt 最新记录</text>
+<circle cx="570" cy="280" r="4" fill="#dc2626"/>
+<text x="582" y="284" font-size="12" fill="#1f2937">逐条验证验收标准</text>
+<circle cx="570" cy="308" r="4" fill="#dc2626"/>
+<text x="582" y="312" font-size="12" fill="#1f2937">运行 typecheck / 浏览器测试</text>
+<circle cx="570" cy="336" r="4" fill="#dc2626"/>
+<text x="582" y="340" font-size="12" fill="#1f2937">输出结构化失败报告</text>
+<circle cx="570" cy="364" r="4" fill="#dc2626"/>
+<text x="582" y="368" font-size="12" fill="#1f2937">更新 passes / retryCount</text>
+<path d="M390,110 L210,175" stroke="#1a56db" stroke-width="2" marker-end="url(#a5)"/>
+<path d="M510,110 L690,175" stroke="#dc2626" stroke-width="2" marker-end="url(#a5r)"/>
+<text x="450" y="365" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">结构化失败反馈</text>
+<path d="M540,382 L360,382" stroke="#d97706" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#a5w)"/>
+<rect x="270" y="420" width="360" height="30" rx="6" fill="#fffbeb" stroke="#d97706"/>
+<text x="450" y="440" text-anchor="middle" font-size="12" fill="#d97706">验证失败 → 反馈驱动下轮精准修复（非重新实现）</text>
+<defs>
+<marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1a56db"/></marker>
+<marker id="a5r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker>
+<marker id="a5w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#d97706"/></marker>
+</defs>
+</svg>

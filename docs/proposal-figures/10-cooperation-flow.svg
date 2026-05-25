@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<rect width="900" height="320" fill="#ffffff"/>
+<text x="450" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">合作全流程</text>
+<line x1="80" y1="105" x2="820" y2="105" stroke="#e5e7eb" stroke-width="3"/>
+<circle cx="120" cy="105" r="14" fill="#ffffff" stroke="#1a56db" stroke-width="3"/>
+<circle cx="120" cy="105" r="6" fill="#1a56db"/>
+<text x="120" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a56db">签约</text>
+<text x="120" y="130" text-anchor="middle" font-size="11" fill="#1f2937">合同签署</text>
+<text x="120" y="145" text-anchor="middle" font-size="11" fill="#1f2937">首付50%</text>
+<circle cx="260" cy="105" r="14" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="260" cy="105" r="6" fill="#7c3aed"/>
+<text x="260" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">培训前</text>
+<text x="260" y="130" text-anchor="middle" font-size="11" fill="#1f2937">1h电话沟通</text>
+<text x="260" y="145" text-anchor="middle" font-size="11" fill="#1f2937">需求调研</text>
+<circle cx="400" cy="105" r="14" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+<circle cx="400" cy="105" r="6" fill="#059669"/>
+<text x="400" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#059669">线下培训</text>
+<text x="400" y="130" text-anchor="middle" font-size="11" fill="#1f2937">1天深度培训</text>
+<text x="400" y="145" text-anchor="middle" font-size="11" fill="#1f2937">实战演练</text>
+<circle cx="540" cy="105" r="14" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<circle cx="540" cy="105" r="6" fill="#d97706"/>
+<text x="540" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">陪跑启动</text>
+<text x="540" y="130" text-anchor="middle" font-size="11" fill="#1f2937">建群+首次</text>
+<text x="540" y="145" text-anchor="middle" font-size="11" fill="#1f2937">技术咨询</text>
+<circle cx="700" cy="105" r="14" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>
+<circle cx="700" cy="105" r="6" fill="#dc2626"/>
+<text x="700" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">陪跑结束</text>
+<text x="700" y="130" text-anchor="middle" font-size="11" fill="#1f2937">效果评估</text>
+<text x="700" y="145" text-anchor="middle" font-size="11" fill="#1f2937">尾款结清</text>
+<line x1="120" y1="175" x2="260" y2="175" stroke="#1a56db" stroke-width="2"/>
+<line x1="120" y1="170" x2="120" y2="180" stroke="#1a56db" stroke-width="2"/>
+<line x1="260" y1="170" x2="260" y2="180" stroke="#1a56db" stroke-width="2"/>
+<text x="190" y="193" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a56db">准备阶段</text>
+<line x1="260" y1="175" x2="400" y2="175" stroke="#059669" stroke-width="2"/>
+<line x1="260" y1="170" x2="260" y2="180" stroke="#059669" stroke-width="2"/>
+<line x1="400" y1="170" x2="400" y2="180" stroke="#059669" stroke-width="2"/>
+<text x="330" y="193" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">培训阶段</text>
+<line x1="400" y1="175" x2="700" y2="175" stroke="#d97706" stroke-width="2"/>
+<line x1="400" y1="170" x2="400" y2="180" stroke="#d97706" stroke-width="2"/>
+<line x1="700" y1="170" x2="700" y2="180" stroke="#d97706" stroke-width="2"/>
+<text x="550" y="193" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">陪跑阶段 (4周)</text>
+<text x="450" y="225" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">交付物</text>
+<rect x="50" y="240" width="105" height="30" rx="15" fill="#1a56db" opacity="0.12" stroke="#1a56db" stroke-width="1.5"/>
+<text x="102" y="260" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a56db">课程讲义</text>
+<rect x="215" y="240" width="105" height="30" rx="15" fill="#7c3aed" opacity="0.12" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="267" y="260" text-anchor="middle" font-size="11" font-weight="bold" fill="#7c3aed">模板套件</text>
+<rect x="380" y="240" width="105" height="30" rx="15" fill="#059669" opacity="0.12" stroke="#059669" stroke-width="1.5"/>
+<text x="432" y="260" text-anchor="middle" font-size="11" font-weight="bold" fill="#059669">录屏资料</text>
+<rect x="545" y="240" width="105" height="30" rx="15" fill="#d97706" opacity="0.12" stroke="#d97706" stroke-width="1.5"/>
+<text x="597" y="260" text-anchor="middle" font-size="11" font-weight="bold" fill="#d97706">周报纪要</text>
+<rect x="710" y="240" width="105" height="30" rx="15" fill="#dc2626" opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="762" y="260" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">评估报告</text>
+</svg>

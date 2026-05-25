@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390" style="background:#FFFFFF">
+<defs>
+  <marker id="ah" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#0F3460"/>
+  </marker>
+  <marker id="ah-red" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#C0392B"/>
+  </marker>
+  <marker id="ah-green" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#2D8B4E"/>
+  </marker>
+</defs>
+<text x="400" y="28" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold" fill="#1A1A2E">验证智能体工作流程</text>
+<text x="400" y="50" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="normal" fill="#95A5A6">（提示指令文件规定的验证规范）</text>
+<rect x="50" y="70" width="160" height="44" rx="8" fill="#E3F2FD" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="130.0" y="88.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">当前任务</text>
+<text x="130.0" y="104.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">+ 验收标准</text>
+<line x1="210" y1="92" x2="258" y2="92" stroke="#0F3460" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="260" y="65" width="250" height="54" rx="8" fill="#F3E5F5" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="385.0" y="88.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="normal" fill="#1A1A2E">逐条独立验证每条验收标准</text>
+<text x="385.0" y="103.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="normal" fill="#1A1A2E">类型检查·测试·浏览器验证·截图</text>
+<line x1="510" y1="92" x2="548" y2="92" stroke="#0F3460" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="550" y="65" width="100" height="54" rx="8" fill="#FFF9C4" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="600.0" y="88.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">全部</text>
+<text x="600.0" y="105.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">通过？</text>
+<line x1="650" y1="78" x2="698" y2="78" stroke="#2D8B4E" stroke-width="1.8" marker-end="url(#ah-green)"/>
+<text x="672" y="72" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" font-weight="normal" fill="#2D8B4E">是</text>
+<rect x="700" y="60" width="80" height="36" rx="8" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="740.0" y="82.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">已通过</text>
+<text x="740" y="108" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" font-weight="normal" fill="#2D8B4E">清空反馈</text>
+<line x1="600" y1="119" x2="600" y2="148" stroke="#0F3460" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="610" y="140" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" font-weight="normal" fill="#C0392B">否</text>
+<rect x="100" y="150" width="550" height="30" rx="8" fill="#16213E" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="375.0" y="169.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#FFF">撰写结构化失败报告</text>
+<rect x="100" y="188" width="550" height="26" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="375.0" y="204.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="normal" fill="#1A1A2E">验证时间  ·  每条验收标准的逐条判定结果</text>
+<rect x="100" y="218" width="550" height="26" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="375.0" y="234.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="normal" fill="#1A1A2E">未通过标准的具体异常表现  ·  建议修复方向</text>
+<line x1="375" y1="248" x2="375" y2="268" stroke="#0F3460" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="200" y="270" width="350" height="40" rx="8" fill="#FFF3E0" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="375.0" y="286.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="normal" fill="#1A1A2E">回写到任务清单反馈区域</text>
+<text x="375.0" y="302.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="normal" fill="#1A1A2E">累计失败次数 + 1</text>
+<line x1="375" y1="310" x2="375" y2="328" stroke="#0F3460" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="200" y="330" width="350" height="40" rx="8" fill="#FFEBEE" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="375.0" y="346.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="normal" fill="#1A1A2E">累计失败次数 ≥ 阈值？</text>
+<text x="375.0" y="362.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="normal" fill="#1A1A2E">是 → 标记"已阻塞"（优雅降级）</text>
+
+</svg>

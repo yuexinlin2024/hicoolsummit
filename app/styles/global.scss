@@ -1,0 +1,65 @@
+/**
+ * HICOOL 2026 · app/ 全局样式与运行时 CSS 变量 —— 草案 v0.1
+ * 在 App.vue 的 <style lang="scss">（不加 scoped）中引入：@import '@/styles/global.scss';
+ *
+ * 说明：uni.scss 已被 uni-app 自动注入，故此处可直接用 $color-* 等 SCSS 变量，无需再 @import。
+ *       本文件生成「一次性」全局规则：基础重置、页面底色、字体、以及运行时可被 JS 覆盖的 CSS 变量。
+ */
+
+page {
+  background: $color-bg-page;
+  color: $color-text-title;
+  font-family: $font-family-base;
+  font-size: $fs-body;
+  line-height: $lh-body;
+  -webkit-font-smoothing: antialiased;
+
+  /* 运行时可注入变量 —— 票种主题色
+   * “我的门票/分享图”按用户持有票种动态覆盖：el.style.setProperty('--ticket-theme-primary', cfg.primary)
+   * 未配置时回退到品牌色（VIP 金等示例色由后台票种配置提供，前端不写死）。 */
+  --ticket-theme-primary:       #{$color-brand-primary};
+  --ticket-theme-gradient-from: #{$color-brand-primary};
+  --ticket-theme-gradient-to:   #{$color-brand-accent};
+  --ticket-theme-text:          #{$color-text-inverse};
+}
+
+/* 基础重置 */
+view,
+text,
+button,
+input,
+textarea,
+scroll-view,
+swiper,
+image {
+  box-sizing: border-box;
+}
+
+/* 默认去除原生 button 的边框/底色，统一交给 AppButton 组件 */
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  line-height: normal;
+
+  &::after {
+    border: none;
+  }
+}
+
+image {
+  display: block;
+}
+
+/* 通用页面容器类（也可在页面里 @include app-container 使用） */
+.app-page {
+  @include app-container;
+}
+
+/* 文本省略工具类 */
+.u-ellipsis {
+  @include ellipsis;
+}
+.u-ellipsis-2 {
+  @include ellipsis-lines(2);
+}

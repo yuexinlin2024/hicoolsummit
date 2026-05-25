@@ -1,0 +1,30 @@
+{
+  "name": "hicool-summit-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HICOOL 2026 全球创业者峰会 · 桌面运营后台 (Vue3 + Vite + Naive UI 2 + Pinia + vue-router 4 + TS strict，部署 admin-summit.hc-cup.com)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "type-check": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "naive-ui": "^2.40.1",
+    "pinia": "^2.2.0",
+    "vue": "^3.5.13",
+    "vue-i18n": "^9.13.1",
+    "vue-router": "^4.4.0"
+  },
+  "devDependencies": {
+    "@iconify-json/ri": "^1.2.5",
+    "@types/node": "^20.19.41",
+    "@vitejs/plugin-vue": "^5.0.5",
+    "typescript": "~5.4.5",
+    "unplugin-icons": "^0.19.0",
+    "vite": "5.2.8",
+    "vue-tsc": "^2.1.10"
+  }
+}

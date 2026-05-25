@@ -1,0 +1,24 @@
+# 依赖
+/vendor/
+
+# 运行时产物（日志等）
+/runtime/*
+!/runtime/.gitkeep
+
+# 本地环境覆盖配置（含敏感连接信息，禁止提交）
+/config/*_dev.php
+/config/*_local.php
+/config/dbs_*.php
+.env
+.env.*
+
+# 测试产物
+/.phpunit.cache/
+/.phpunit.result.cache
+
+# IDE / 系统
+/.idea/
+/.vscode/
+*.log
+.DS_Store
+Thumbs.db

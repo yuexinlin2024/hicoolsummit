@@ -1,0 +1,122 @@
+/*
+  HICOOL 2026 · 合作申请表单共享样式（US-067）
+  roadshow.vue（项目路演）/ product.vue（新产品）/ sponsor.vue（赞助商）共用：
+  页面容器 / 表单分组 / 输入框 / 多行文本框 / 字数统计 / 底部固定操作栏。
+
+  1:1 还原 roadshow.html / product.html / sponsor.html 的 .form-* 体例
+  （独立全边框输入框 + label 在上 + 组间 margin，与 exhibitor.html(US-066) 同源）；
+  仅引 uni.scss token（由 uni-app 自动注入，本文件被页面 <style lang="scss"> @import 后可见），无裸值。
+
+  注：原型 form-group 间距 18px → 取 4 倍数的 $space-5(20px)（同 US-066 exhibitor 取舍）；
+  输入框高 rpx(46)（原型 46px，组件高非间距、不受 4 倍数约束）。
+*/
+.coop {
+  min-height: 100vh;
+  background: $color-surface;
+  // 为固定底栏留出空间（按钮 + 内边距 + 安全区）。
+  padding-bottom: calc(env(safe-area-inset-bottom) + #{rpx(96)});
+}
+
+.coop__body {
+  // 原型 form-body padding 20px 16px 0 → $space-5 $space-4 0。
+  padding: $space-5 $space-4 0;
+}
+
+/* ───────── 表单分组 ───────── */
+.form-group {
+  margin-bottom: $space-5;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: rpx(2);
+  margin-bottom: $space-2;
+
+  &__text {
+    @include text($fs-body, 1, $fw-semibold, $color-text-title);
+  }
+
+  &__req {
+    @include text($fs-body, 1, $fw-regular, $color-error);
+  }
+}
+
+.form-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: rpx(46);
+  padding: 0 rpx(14);
+  border: $border-width solid $color-divider;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  @include text($fs-body, $lh-body, $fw-regular, $color-text-title);
+  transition: border-color $motion-fast $ease-standard;
+
+  &__ph {
+    color: $color-text-tertiary;
+  }
+
+  &:focus {
+    border-color: $color-brand-primary;
+  }
+
+  &.is-error {
+    border-color: $color-error;
+  }
+}
+
+.form-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: rpx(120);
+  padding: $space-3 rpx(14);
+  border: $border-width solid $color-divider;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  @include text($fs-body, $lh-body, $fw-regular, $color-text-title);
+  transition: border-color $motion-fast $ease-standard;
+
+  // 较矮文本框（原型 product 活动主题 min-height 80px）。
+  &--sm {
+    min-height: rpx(80);
+  }
+
+  &:focus {
+    border-color: $color-brand-primary;
+  }
+
+  &.is-error {
+    border-color: $color-error;
+  }
+}
+
+.textarea-counter {
+  display: block;
+  margin-top: $space-1;
+  text-align: right;
+  @include text($fs-caption, 1, $fw-regular, $color-text-tertiary);
+}
+
+/* ───────── 底部固定操作栏（取消 / 提交） ───────── */
+.coop-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: $z-sticky;
+  width: 100%;
+  max-width: $page-max-width;
+  display: flex;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  padding-bottom: calc(env(safe-area-inset-bottom) + #{$space-3});
+  background: $color-surface;
+  border-top: $hairline;
+  box-sizing: border-box;
+
+  &__btn {
+    flex: 1;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 365" width="800" height="365" style="background:#FFFFFF">
+<defs>
+  <marker id="ah" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#0F3460"/>
+  </marker>
+  <marker id="ah-red" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#C0392B"/>
+  </marker>
+  <marker id="ah-green" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#2D8B4E"/>
+  </marker>
+</defs>
+<text x="400" y="30" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold" fill="#1A1A2E">需求采访与结构化内部机制（阶段1）</text>
+<rect x="30" y="80" width="120" height="50" rx="8" fill="#F5F5F5" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="90.0" y="110.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">用户</text>
+<rect x="230" y="60" width="280" height="90" rx="8" fill="#E3F2FD" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="370.0" y="101.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">LLM 实例</text>
+<text x="370.0" y="119.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">（产品经理角色）</text>
+<rect x="590" y="80" width="170" height="50" rx="8" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="675.0" y="110.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">产品需求文档</text>
+<line x1="150" y1="95" x2="228" y2="95" stroke="#0F3460" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="230" y1="115" x2="152" y2="115" stroke="#0F3460" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="190" y="88" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" font-weight="normal" fill="#0F3460">提问</text>
+<text x="190" y="128" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" font-weight="normal" fill="#0F3460">回答</text>
+<line x1="510" y1="105" x2="588" y2="105" stroke="#0F3460" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="60" y="185" width="680" height="30" rx="8" fill="#16213E" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400.0" y="204.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#FFF">提示模板规定的工作规范</text>
+<rect x="60" y="225" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400.0" y="243.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="normal" fill="#1A1A2E">① 追问式多轮对话：澄清模糊需求、挖掘隐含约束</text>
+<rect x="60" y="257" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400.0" y="275.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="normal" fill="#1A1A2E">② 用户故事格式："作为…我希望…以便…" + 可验证验收标准</text>
+<rect x="60" y="289" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400.0" y="307.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="normal" fill="#1A1A2E">③ 文档组织规范：项目概述 → 角色定义 → 功能需求 → 非功能需求</text>
+<rect x="60" y="321" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400.0" y="339.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="normal" fill="#1A1A2E">④ 隐含需求补充：主动识别错误处理、权限校验、数据校验等</text>
+
+</svg>

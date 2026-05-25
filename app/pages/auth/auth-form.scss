@@ -1,0 +1,193 @@
+/*
+  HICOOL 2026 · 注册页共享样式（US-019）
+  register-phone.vue 与 register-email.vue 共用：页面容器 / 输入框 / 组合行（区号·验证码按钮）/ 协议行。
+  仅引 uni.scss token（由 uni-app 自动注入，本文件被页面 <style lang="scss"> @import 后可见），无裸值。
+*/
+.auth {
+  min-height: 100vh;
+  background: $color-surface;
+
+  &__body {
+    width: 100%;
+    max-width: $page-max-width;
+    margin: 0 auto;
+    padding: 0 $space-6;
+    padding-bottom: calc(env(safe-area-inset-bottom) + #{$space-10});
+    box-sizing: border-box;
+  }
+
+  &__logo {
+    margin: $space-10 0 $space-8;
+    text-align: center;
+  }
+
+  &__logo-img {
+    display: inline-block;
+    width: rpx(200);
+    height: rpx(200);
+  }
+
+  &__field {
+    margin-bottom: $space-3;
+  }
+
+  &__input {
+    width: 100%;
+    height: rpx(48);
+    padding: 0 $space-4;
+    border: $border-width solid $color-divider;
+    border-radius: $radius-sm;
+    background: $color-surface;
+    @include text($fs-h3, 1, $fw-regular, $color-text-title);
+
+    &:focus {
+      border-color: $color-brand-primary;
+    }
+    &.is-error {
+      border-color: $color-error;
+    }
+  }
+
+  &__switch {
+    margin: $space-2 0 $space-5;
+  }
+
+  &__submit {
+    margin-bottom: $space-4;
+  }
+
+  &__register {
+    margin-top: $space-4;
+    text-align: center;
+  }
+
+  &__link {
+    @include text($fs-body, $lh-body, $fw-regular, $color-brand-primary);
+    transition: opacity $motion-fast $ease-standard;
+
+    &--with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: rpx(2);
+    }
+    &--active {
+      opacity: 0.6;
+    }
+  }
+}
+
+/* 组合行（区号 + 手机 / 验证码 + 获取按钮）：单边框容器 */
+.reg-row {
+  display: flex;
+  align-items: stretch;
+  height: rpx(48);
+  border: $border-width solid $color-divider;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  background: $color-surface;
+
+  &.is-error {
+    border-color: $color-error;
+  }
+}
+
+.reg-country {
+  display: flex;
+  align-items: center;
+  gap: rpx(4);
+  padding: 0 $space-3;
+  flex-shrink: 0;
+  border-right: $border-width solid $color-divider;
+  background: $color-surface;
+  transition: opacity $motion-fast $ease-standard;
+
+  &--active {
+    opacity: 0.7;
+  }
+
+  &__label {
+    @include text($fs-body, 1, $fw-regular, $color-text-secondary);
+    white-space: nowrap;
+  }
+}
+
+.reg-input {
+  flex: 1;
+  height: 100%;
+  padding: 0 $space-3;
+  background: $color-surface;
+  @include text($fs-h3, 1, $fw-regular, $color-text-title);
+}
+
+/* 「获取验证码」按钮：原型为右侧实心渐变块，倒计时禁用转灰 */
+.reg-code-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rpx(108);
+  flex-shrink: 0;
+  background: $gradient-brand;
+  transition: transform $motion-fast $ease-standard, opacity $motion-fast $ease-standard;
+
+  &--active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+
+  &.is-disabled {
+    background: $color-bg-page;
+
+    .reg-code-btn__text {
+      color: $color-text-tertiary;
+    }
+  }
+
+  &__text {
+    @include text($fs-body, 1, $fw-semibold, $color-text-inverse);
+  }
+}
+
+/* 协议行：圆形勾选 + 富文本链接 */
+.reg-agree {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-top: $space-4;
+
+  &__box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rpx(18);
+    height: rpx(18);
+    flex-shrink: 0;
+    border: $border-width solid $color-text-tertiary;
+    border-radius: $radius-pill;
+    background: $color-surface;
+    transition: background-color $motion-fast $ease-standard, border-color $motion-fast $ease-standard,
+      opacity $motion-fast $ease-standard;
+
+    &.is-checked {
+      border-color: $color-brand-primary;
+      background: $color-brand-primary;
+    }
+    &--active {
+      opacity: 0.7;
+    }
+  }
+
+  &__dot {
+    width: rpx(6);
+    height: rpx(6);
+    border-radius: $radius-pill;
+    background: $color-text-inverse;
+  }
+
+  &__text {
+    @include text($fs-caption, $lh-body, $fw-regular, $color-text-secondary);
+  }
+
+  &__link {
+    color: $color-brand-primary;
+  }
+}

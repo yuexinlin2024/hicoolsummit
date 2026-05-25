@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harness 无人工程 · 操作指南</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#0f172a;color:#e2e8f0;overflow:hidden}
+.slide{width:100vw;height:100vh;display:none;flex-direction:column;padding:60px 80px}
+.slide.active{display:flex}
+/* 封面 */
+.cover{justify-content:center;align-items:center;background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%)}
+.cover h1{font-size:56px;background:linear-gradient(90deg,#60a5fa,#a78bfa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px}
+.cover h2{font-size:28px;color:#94a3b8;font-weight:400}
+.cover .tag{margin-top:40px;display:flex;gap:16px}
+.cover .tag span{padding:8px 20px;border-radius:20px;font-size:14px;border:1px solid #334155;color:#94a3b8}
+/* 通用 */
+.step-title{font-size:18px;color:#60a5fa;font-weight:600;letter-spacing:2px;margin-bottom:8px}
+.slide h2{font-size:36px;margin-bottom:24px;color:#f1f5f9}
+.slide h3{font-size:20px;color:#a78bfa;margin:16px 0 8px}
+.content{flex:1;display:flex;gap:40px;overflow:hidden}
+.col{flex:1;display:flex;flex-direction:column;gap:12px}
+.card{background:#1e293b;border-radius:12px;padding:20px 24px;border-left:4px solid #3b82f6}
+.card.green{border-left-color:#34d399}
+.card.purple{border-left-color:#a78bfa}
+.card.amber{border-left-color:#fbbf24}
+.card.red{border-left-color:#f87171}
+.card .label{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.card p,.card li{font-size:15px;line-height:1.7;color:#cbd5e1}
+.card ul{padding-left:18px}
+.card code{background:#334155;padding:2px 8px;border-radius:4px;font-size:13px;color:#fbbf24;font-family:Consolas,monospace}
+.output-tag{display:inline-block;background:#1e3a5f;color:#60a5fa;padding:3px 10px;border-radius:4px;font-size:12px;margin:2px 4px 2px 0}
+.warn-tag{display:inline-block;background:#422006;color:#fbbf24;padding:3px 10px;border-radius:4px;font-size:12px;margin:2px 4px 2px 0}
+/* 流程总览 */
+.flow-row{display:flex;align-items:center;gap:0;margin:20px 0;flex-wrap:wrap;justify-content:center}
+.flow-node{background:#1e293b;border-radius:10px;padding:14px 20px;text-align:center;min-width:120px;border:1px solid #334155;position:relative}
+.flow-node .num{font-size:11px;color:#64748b;margin-bottom:4px}
+.flow-node .name{font-size:14px;font-weight:600;color:#f1f5f9}
+.flow-node.blue{border-color:#3b82f6;box-shadow:0 0 12px rgba(59,130,246,0.15)}
+.flow-node.purple{border-color:#a78bfa;box-shadow:0 0 12px rgba(167,139,250,0.15)}
+.flow-node.green{border-color:#34d399;box-shadow:0 0 12px rgba(52,211,153,0.15)}
+.flow-node.amber{border-color:#fbbf24;box-shadow:0 0 12px rgba(251,191,36,0.15)}
+.flow-arrow{color:#475569;font-size:22px;margin:0 6px}
+/* 导航 */
+.nav{position:fixed;bottom:30px;right:40px;display:flex;gap:12px;z-index:100}
+.nav button{background:#334155;border:none;color:#e2e8f0;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px;transition:background .2s}
+.nav button:hover{background:#475569}
+.page-num{position:fixed;bottom:34px;left:40px;color:#475569;font-size:14px}
+/* 时间线 */
+.timeline{display:flex;flex-direction:column;gap:8px}
+.tl-item{display:flex;align-items:flex-start;gap:12px}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:#3b82f6;margin-top:6px;flex-shrink:0}
+.tl-dot.g{background:#34d399}.tl-dot.p{background:#a78bfa}.tl-dot.a{background:#fbbf24}.tl-dot.r{background:#f87171}
+.tl-text{font-size:14px;line-height:1.6;color:#cbd5e1}
+/* 流程图页 */
+.diagram-slide{justify-content:center;align-items:center}
+.diagram-container{flex:1;display:flex;justify-content:center;align-items:center;overflow:hidden;background:#fff;border-radius:12px;padding:20px;margin-top:12px}
+.diagram-container svg{max-width:90vw;max-height:70vh;height:auto;width:auto}
+</style>
+</head>
+<body>
+
+<!-- ==================== 封面 ==================== -->
+<div class="slide cover active" id="s0">
+  <h1>Harness 无人工程</h1>
+  <h2>操作步骤指南</h2>
+  <div class="tag">
+    <span>8 个步骤</span>
+    <span>全流程自动化</span>
+    <span>从需求到交付</span>
+  </div>
+</div>
+
+<!-- ==================== 流程总览 ==================== -->
+<div class="slide" id="s1">
+  <div class="step-title">OVERVIEW</div>
+  <h2>全流程总览</h2>
+  <div class="flow-row">
+    <div class="flow-node blue"><div class="num">STEP 0</div><div class="name">环境准备</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node blue"><div class="num">STEP 1</div><div class="name">生成 PRD</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node blue"><div class="num">STEP 2</div><div class="name">转换 prd.json</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node purple"><div class="num">STEP 3</div><div class="name">需求精化</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node green"><div class="num">STEP 4</div><div class="name">自主开发</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node amber"><div class="num">STEP 5</div><div class="name">知识沉淀</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node amber"><div class="num">STEP 6</div><div class="name">合并主干</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node green"><div class="num">STEP 7</div><div class="name">演示脚本</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node green"><div class="num">STEP 8</div><div class="name">自动验收</div></div>
+  </div>
+  <div class="content" style="margin-top:20px">
+    <div class="col">
+      <div class="card">
+        <div class="label">人工介入阶段（约 15 分钟）</div>
+        <p>Step 0 ~ 2：环境准备、需求输入、格式转换。需要人工在 Claude Code 中输入指令。</p>
+      </div>
+      <div class="card green">
+        <div class="label">全自动阶段（数小时无人值守）</div>
+        <p>Step 3 ~ 4：需求精化 + 自主开发验证循环。退出 Claude Code，在命令行启动后即可离开。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card amber">
+        <div class="label">收尾阶段（约 10 分钟）</div>
+        <p>Step 5 ~ 6：知识沉淀、代码合并。回到 Claude Code 执行简短指令。</p>
+      </div>
+      <div class="card purple">
+        <div class="label">验收阶段（自动）</div>
+        <p>Step 7 ~ 8：生成演示脚本，浏览器自动走查全流程，发现 bug 即时修复。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Step 0 ==================== -->
+<div class="slide" id="s2">
+  <div class="step-title">STEP 0</div>
+  <h2>环境准备</h2>
+  <div class="content">
+    <div class="col">
+      <div class="card">
+        <div class="label">操作</div>
+        <p>把 Harness 工程压缩包完整解压到一个新目录，作为项目根目录。</p>
+      </div>
+      <div class="card green">
+        <div class="label">前置条件</div>
+        <ul>
+          <li>安装 <code>claude</code> CLI（npm 全局安装）</li>
+          <li>Node.js 18+ 在 PATH 中</li>
+          <li>Python 3.10+</li>
+          <li>谷歌浏览器（用于后续验证环节的 CDP 模式）</li>
+        </ul>
+      </div>
+      <div class="card purple">
+        <div class="label">关键文件说明</div>
+        <ul>
+          <li><code>.claude/settings.local.json</code> — 预授权所有常用命令，自主运行时无需人工确认</li>
+          <li><code>scripts/ralph/DEVELOPER.md</code> — 开发智能体的指令模板</li>
+          <li><code>scripts/ralph/VALIDATOR.md</code> — 验证智能体的指令模板</li>
+          <li><code>scripts/ralph/ralph.py</code> — 自主开发主循环引擎</li>
+          <li><code>scripts/prd_refine.py</code> — 需求精化脚本</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card amber">
+        <div class="label">⚠ 注意事项</div>
+        <ul>
+          <li>确保解压后目录结构完整，特别是 <code>.claude/</code> 隐藏目录</li>
+          <li>在项目根目录下执行 <code>git init</code> 初始化仓库（如果尚未初始化）</li>
+          <li>确认 <code>claude --version</code> 可正常输出</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="label">产出文档</div>
+        <p>无。此步骤仅为环境搭建。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Step 1 ==================== -->
+<div class="slide" id="s3">
+  <div class="step-title">STEP 1</div>
+  <h2>生成 PRD 需求文档</h2>
+  <div class="content">
+    <div class="col">
+      <div class="card">
+        <div class="label">操作</div>
+        <p>进入 Claude Code，输入：</p>
+        <p style="margin-top:8px;color:#fbbf24;font-style:italic">"根据下面的需求，我们现在生成prd。调用你的prd skill"</p>
+        <p style="margin-top:8px">然后紧跟你的项目需求描述。</p>
+      </div>
+      <div class="card purple">
+        <div class="label">前端开发示例</div>
+        <p style="font-size:13px;line-height:1.7">我想做一个xxxx系统，包含…………。<br>
+        本项目使用 nextjs 框架，Tailwind CSS，FontAwesome 开源图标库，图片使用 unsplash（CDN 要求国内可访问）；使用丰富的图示、卡片等让原型更精美；加入渐变、高光、阴影等要素提高画面质感；数据库使用 sqlite3。先开发纯前端部分（所有页面需要合理的 demo 数据，来自数据库 seed 数据）。</p>
+      </div>
+      <div class="card purple">
+        <div class="label">后端开发示例</div>
+        <p style="font-size:13px;line-height:1.7">针对本项目目前已有的前端实现，开发完整的后台与后端 API 接口，并完成与前端的联动，保留合适的数据库 seed 数据作功能验证与演示 demo。<br>
+        本项目使用 redis 分布式缓存，Kafka 队列。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card amber">
+        <div class="label">⚠ 注意事项</div>
+        <ul>
+          <li>需求描述越详细，后续自动开发质量越高</li>
+          <li>明确指定技术栈、UI 风格、数据库类型</li>
+          <li>如果是前后端分离项目，建议分两轮执行（先前端后后端）</li>
+          <li>PRD skill 会以产品经理视角补充你遗漏的功能点</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="label">产出文档</div>
+        <p><span class="output-tag">tasks/prd-*.md</span> 完整的产品需求文档，包含功能模块、页面描述、验收标准等。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Step 1 图：需求采访与结构化 ==================== -->
+<div class="slide diagram-slide">
+  <div class="step-title">STEP 1 · 内部机制</div>
+  <h2>需求采访与结构化</h2>
+  <div class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 365" width="800" height="365">
+<defs>
+  <marker id="s1-ah" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#0F3460"/>
+  </marker>
+</defs>
+<text x="400" y="30" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold" fill="#1A1A2E">需求采访与结构化内部机制（阶段1）</text>
+<rect x="30" y="80" width="120" height="50" rx="8" fill="#F5F5F5" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="90" y="110" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">用户</text>
+<rect x="230" y="60" width="280" height="90" rx="8" fill="#E3F2FD" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="370" y="101" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">LLM 实例</text>
+<text x="370" y="119" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">（产品经理角色）</text>
+<rect x="590" y="80" width="170" height="50" rx="8" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="675" y="110" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">产品需求文档</text>
+<line x1="150" y1="95" x2="228" y2="95" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s1-ah)"/>
+<line x1="230" y1="115" x2="152" y2="115" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s1-ah)"/>
+<text x="190" y="88" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#0F3460">提问</text>
+<text x="190" y="128" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#0F3460">回答</text>
+<line x1="510" y1="105" x2="588" y2="105" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s1-ah)"/>
+<rect x="60" y="185" width="680" height="30" rx="8" fill="#16213E" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="204.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#FFF">提示模板规定的工作规范</text>
+<rect x="60" y="225" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="243" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">① 追问式多轮对话：澄清模糊需求、挖掘隐含约束</text>
+<rect x="60" y="257" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="275" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">② 用户故事格式："作为…我希望…以便…" + 可验证验收标准</text>
+<rect x="60" y="289" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="307" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">③ 文档组织规范：项目概述 → 角色定义 → 功能需求 → 非功能需求</text>
+<rect x="60" y="321" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="339" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">④ 隐含需求补充：主动识别错误处理、权限校验、数据校验等</text>
+</svg>
+  </div>
+</div>
+
+<!-- ==================== Step 2 ==================== -->
+<div class="slide" id="s4">
+  <div class="step-title">STEP 2</div>
+  <h2>转换为 prd.json 结构化格式</h2>
+  <div class="content">
+    <div class="col">
+      <div class="card">
+        <div class="label">操作</div>
+        <p>在 Claude Code 中输入：</p>
+        <p style="margin-top:8px;color:#fbbf24;font-style:italic">"将这个 PRD 转换为 prd.json 格式，供 Ralph 自主 agent 系统使用，调用你的ralph skill"</p>
+      </div>
+      <div class="card purple">
+        <div class="label">转换逻辑</div>
+        <ul>
+          <li>将 PRD 中的每个功能点拆解为独立的 User Story</li>
+          <li>每个 Story 包含：id、title、description、acceptanceCriteria</li>
+          <li>自动排列优先级（priority 字段）</li>
+          <li>初始化 passes=false、blocked=false、retryCount=0</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card amber">
+        <div class="label">⚠ 注意事项</div>
+        <ul>
+          <li>转换完成后建议快速浏览 prd.json，确认 Story 拆分粒度合理</li>
+          <li>每个 Story 应该是一个可独立开发和验证的最小单元</li>
+          <li>验收标准（acceptanceCriteria）要具体可测试</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="label">产出文档</div>
+        <p>
+          <span class="output-tag">scripts/ralph/prd.json</span> 结构化的用户故事列表，是后续所有自动化环节的核心状态文件。
+        </p>
+      </div>
+      <div class="card">
+        <div class="label">prd.json 示例结构</div>
+        <p style="font-size:13px;font-family:Consolas,monospace;color:#94a3b8;line-height:1.6">
+          { "id": "US-001",<br>
+          &nbsp;&nbsp;"title": "用户登录页面",<br>
+          &nbsp;&nbsp;"priority": 1,<br>
+          &nbsp;&nbsp;"passes": false,<br>
+          &nbsp;&nbsp;"blocked": false,<br>
+          &nbsp;&nbsp;"retryCount": 0,<br>
+          &nbsp;&nbsp;"acceptanceCriteria": [...] }
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Step 2 图：任务分解与依赖排序 ==================== -->
+<div class="slide diagram-slide">
+  <div class="step-title">STEP 2 · 内部机制</div>
+  <h2>任务分解与依赖排序</h2>
+  <div class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350">
+<defs>
+  <marker id="s2-ah" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#0F3460"/>
+  </marker>
+</defs>
+<text x="400" y="30" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold" fill="#1A1A2E">任务分解与依赖排序内部机制（阶段2）</text>
+<rect x="30" y="70" width="160" height="50" rx="8" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="110" y="100" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">产品需求文档</text>
+<rect x="260" y="55" width="240" height="80" rx="8" fill="#E3F2FD" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="380" y="91" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">全新 LLM 实例</text>
+<text x="380" y="109" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">（任务架构师角色）</text>
+<rect x="570" y="55" width="200" height="80" rx="8" fill="#FFF3E0" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="670" y="91" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">结构化任务清单</text>
+<text x="670" y="109" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#1A1A2E">（含运行时状态信息）</text>
+<line x1="190" y1="95" x2="258" y2="95" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s2-ah)"/>
+<line x1="500" y1="95" x2="568" y2="95" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s2-ah)"/>
+<rect x="60" y="170" width="680" height="30" rx="8" fill="#16213E" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="189.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#FFF">提示模板规定的分解规范</text>
+<rect x="60" y="210" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="228" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">① 粒度约束：每个任务控制在单次 LLM 会话可完成的范围内</text>
+<rect x="60" y="242" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="260" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">② 依赖排序：数据层 → 业务逻辑层 → 接口层 → 界面层</text>
+<rect x="60" y="274" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="292" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">③ 验收继承：每个任务继承对应用户故事的全部验收标准</text>
+<rect x="60" y="306" width="680" height="28" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="324" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">④ 状态预置：附加验证状态、阻塞标记、反馈区域、失败计数</text>
+</svg>
+  </div>
+</div>
+
+<!-- ==================== Step 3 ==================== -->
+<div class="slide" id="s5">
+  <div class="step-title">STEP 3</div>
+  <h2>需求精化（自动，无人值守）</h2>
+  <div class="content">
+    <div class="col">
+      <div class="card">
+        <div class="label">操作</div>
+        <p>退出 Claude Code，在命令行执行：</p>
+        <p style="margin-top:8px"><code>python .\scripts\prd_refine.py</code></p>
+      </div>
+      <div class="card purple">
+        <div class="label">内部机制</div>
+        <ul>
+          <li>启动最多 5 轮独立的 LLM 实例</li>
+          <li>每轮实例无前轮记忆，独立审查 PRD 与 prd.json 的差异</li>
+          <li>逐轮补充遗漏的 User Story</li>
+          <li>当某轮无新增 Story 时自动收敛停止</li>
+          <li>需求覆盖率从初始 ~80% 提升到 95%+</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="label">运行时长</div>
+        <p>通常 5~15 分钟，取决于 PRD 复杂度和 Story 数量。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card amber">
+        <div class="label">⚠ 注意事项</div>
+        <ul>
+          <li>运行前确保 <code>tasks/prd-*.md</code> 和 <code>scripts/ralph/prd.json</code> 都已存在</li>
+          <li>每轮开始前会自动备份 <code>prd.json.bak</code></li>
+          <li>如果 JSON 被 LLM 写坏（如中文引号），脚本会自动修复</li>
+          <li>可以在另一个终端观察 prd.json 的变化</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="label">产出文档</div>
+        <p>
+          <span class="output-tag">scripts/ralph/prd.json</span> 精化后的完整 Story 列表（Story 数量通常增加 20%~40%）<br>
+          <span class="output-tag">scripts/ralph/prd.json.bak</span> 精化前的备份
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Step 3 图：迭代精化补全 ==================== -->
+<div class="slide diagram-slide">
+  <div class="step-title">STEP 3 · 内部机制</div>
+  <h2>迭代精化补全</h2>
+  <div class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 325" width="800" height="325">
+<defs>
+  <marker id="s3-ah" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#0F3460"/>
+  </marker>
+</defs>
+<text x="400" y="28" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold" fill="#1A1A2E">迭代精化补全内部机制（阶段3）</text>
+<rect x="20" y="60" width="130" height="44" rx="8" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="85" y="86" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">需求文档</text>
+<rect x="20" y="115" width="130" height="44" rx="8" fill="#FFF3E0" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="85" y="141" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">当前任务清单</text>
+<rect x="180" y="50" width="440" height="260" rx="12" fill="none" stroke="#0F3460" stroke-width="2" stroke-dasharray="8,4"/>
+<text x="400" y="73" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#0F3460">多轮独立审查循环（最多 N 轮）</text>
+<rect x="210" y="88" width="200" height="50" rx="8" fill="#E3F2FD" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="310" y="109" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">全新 LLM 实例</text>
+<text x="310" y="125" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">（独立审计员角色）</text>
+<rect x="210" y="150" width="380" height="25" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="166" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">  1. 逐段提取需求文档功能点</text>
+<rect x="210" y="178" width="380" height="25" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="194" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">  2. 逐一对照任务清单已有任务</text>
+<rect x="210" y="206" width="380" height="25" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="222" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">  3. 识别遗漏 / 过大 / 缺失的任务</text>
+<rect x="210" y="234" width="380" height="25" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="250" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">  4. 直接补充到任务清单文件</text>
+<rect x="210" y="268" width="380" height="30" rx="4" fill="#FFF9C4" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="286.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">收敛检测：任务数无变化 + 审查完毕标记 → 终止</text>
+<line x1="150" y1="82" x2="208" y2="100" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s3-ah)"/>
+<line x1="150" y1="137" x2="208" y2="137" stroke="#0F3460" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#s3-ah)"/>
+<rect x="650" y="90" width="130" height="50" rx="8" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="715" y="111" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">完整</text>
+<text x="715" y="128" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">任务清单</text>
+<line x1="620" y1="115" x2="648" y2="115" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s3-ah)"/>
+<path d="M 590 280 Q 620 280 620 160 Q 620 88 590 88" fill="none" stroke="#0F3460" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#s3-ah)"/>
+<text x="640" y="190" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#0F3460">下一轮</text>
+</svg>
+  </div>
+</div>
+
+<!-- ==================== Step 4 ==================== -->
+<div class="slide" id="s6">
+  <div class="step-title">STEP 4</div>
+  <h2>自主开发与验证循环（核心，长时间无人值守）</h2>
+  <div class="content">
+    <div class="col">
+      <div class="card">
+        <div class="label">操作</div>
+        <p>在命令行执行：</p>
+        <p style="margin-top:8px"><code>python .\scripts\ralph\ralph.py</code></p>
+      </div>
+      <div class="card red">
+        <div class="label">⚠ 必须：启动 Chrome CDP 模式</div>
+        <p>在运行前，必须以 CDP 模式启动谷歌浏览器（端口 9222），否则验证智能体无法进行浏览器测试：</p>
+        <p style="margin-top:6px"><code>chrome.exe --remote-debugging-port=9222</code></p>
+      </div>
+      <div class="card purple">
+        <div class="label">内部机制（每轮循环）</div>
+        <ul>
+          <li><strong>开发阶段</strong>：Developer Agent 从 prd.json 选取最高优先级未完成 Story → 实现代码 → 运行质量检查 → git commit</li>
+          <li><strong>验证阶段</strong>：Validator Agent（独立进程，无开发上下文）→ 读取验收标准 → 运行 typecheck + 浏览器测试 → 写入 pass/fail 到 prd.json</li>
+          <li>验证失败 → 结构化失败报告写入 notes → 下轮定向修复</li>
+          <li>反复失败超阈值 → 自动标记 blocked 并跳过</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="label">三层超时防护</div>
+        <ul>
+          <li>首 token 超时（120s）— 检测 LLM 无响应</li>
+          <li>持续静默超时（120s）— 检测管道阻塞</li>
+          <li>总时长超时（30/60min）— 防止死循环</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="label">实时监控</div>
+        <p>打开 <code>scripts/ralph/dashboard.html</code> 可实时查看：当前迭代轮次、阶段（开发/验证/空闲/完成）、当前 Story 进度。</p>
+      </div>
+      <div class="card amber">
+        <div class="label">⚠ 注意事项</div>
+        <ul>
+          <li>最多 50 轮迭代，通常 2~6 小时</li>
+          <li>可以放心离开，去睡觉或做其他事</li>
+          <li>所有代码变更都在独立分支上，不影响主干</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="label">产出文档</div>
+        <p>
+          <span class="output-tag">git commits</span> 每个 Story 一个 feat 提交<br>
+          <span class="output-tag">scripts/ralph/prd.json</span> 实时更新的 Story 状态<br>
+          <span class="output-tag">scripts/ralph/progress.txt</span> 累积的开发日志<br>
+          <span class="output-tag">screenshots/</span> 验证过程截图（如有）
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Step 4 图A：编排引擎迭代循环 ==================== -->
+<div class="slide diagram-slide">
+  <div class="step-title">STEP 4 · 内部机制 (1/4)</div>
+  <h2>编排引擎迭代循环</h2>
+  <div class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370">
+<defs>
+  <marker id="s4a-ah" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0F3460"/></marker>
+  <marker id="s4a-r" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#C0392B"/></marker>
+  <marker id="s4a-g" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#2D8B4E"/></marker>
+</defs>
+<text x="400" y="28" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold" fill="#1A1A2E">编排引擎迭代循环（阶段4 核心）</text>
+<rect x="30" y="45" width="740" height="310" rx="12" fill="none" stroke="#0F3460" stroke-width="2" stroke-dasharray="8,4"/>
+<text x="400" y="65" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#0F3460">迭代循环（最多 50 次）</text>
+<rect x="50" y="85" width="180" height="45" rx="8" fill="#E3F2FD" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="140" y="103.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">① 读取任务清单</text>
+<text x="140" y="118.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">选取最高优先级任务</text>
+<line x1="230" y1="107" x2="268" y2="107" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4a-ah)"/>
+<rect x="270" y="85" width="170" height="45" rx="8" fill="#FFF3E0" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="355" y="103.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">② 启动开发智能体</text>
+<text x="355" y="118.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">状态→"开发中"</text>
+<line x1="440" y1="107" x2="478" y2="107" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4a-ah)"/>
+<rect x="480" y="80" width="130" height="55" rx="8" fill="#FFF9C4" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="545" y="103.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">开发</text>
+<text x="545" y="119.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">正常完成？</text>
+<line x1="610" y1="107" x2="680" y2="107" stroke="#C0392B" stroke-width="1.8" marker-end="url(#s4a-r)"/>
+<text x="650" y="100" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#C0392B">超时</text>
+<rect x="682" y="85" width="75" height="45" rx="8" fill="#FFEBEE" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="719.5" y="103.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">跳过</text>
+<text x="719.5" y="118.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">本轮</text>
+<line x1="545" y1="135" x2="545" y2="163" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4a-ah)"/>
+<text x="555" y="155" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#2D8B4E">是</text>
+<rect x="460" y="165" width="170" height="45" rx="8" fill="#F3E5F5" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="545" y="183.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">③ 启动验证智能体</text>
+<text x="545" y="198.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">状态→"验证中"</text>
+<line x1="460" y1="187" x2="388" y2="187" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4a-ah)"/>
+<rect x="220" y="165" width="166" height="45" rx="8" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="303" y="183.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">④ 更新任务状态</text>
+<text x="303" y="198.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">通过 / 未通过</text>
+<line x1="220" y1="187" x2="158" y2="187" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4a-ah)"/>
+<rect x="40" y="165" width="116" height="45" rx="8" fill="#FFF9C4" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="98" y="183.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#1A1A2E">所有任务</text>
+<text x="98" y="198.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#1A1A2E">完成或阻塞？</text>
+<line x1="98" y1="210" x2="98" y2="248" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4a-ah)"/>
+<text x="108" y="235" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#2D8B4E">是</text>
+<rect x="40" y="250" width="116" height="38" rx="8" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="98" y="273.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">循环结束</text>
+<path d="M 40 187 Q 15 187 15 107 Q 15 85 48 85" fill="none" stroke="#0F3460" stroke-width="1.5" marker-end="url(#s4a-ah)"/>
+<text x="8" y="145" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#0F3460">否</text>
+<path d="M 720 130 Q 720 330 400 330 Q 15 330 15 110" fill="none" stroke="#C0392B" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#s4a-r)"/>
+</svg>
+  </div>
+</div>
+
+<!-- ==================== Step 4 图B：开发智能体工作流程 ==================== -->
+<div class="slide diagram-slide">
+  <div class="step-title">STEP 4 · 内部机制 (2/4)</div>
+  <h2>开发智能体工作流程</h2>
+  <div class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 395" width="800" height="395">
+<defs>
+  <marker id="s4b-ah" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0F3460"/></marker>
+</defs>
+<text x="400" y="28" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold" fill="#1A1A2E">开发智能体工作流程</text>
+<text x="400" y="50" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#95A5A6">（提示指令文件规定的六项工作规范）</text>
+<rect x="60" y="68" width="680" height="42" rx="6" fill="#FFF3E0" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="93" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">① 读取反馈意见    检查任务是否携带上轮验证失败报告</text>
+<line x1="400" y1="110" x2="400" y2="118" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4b-ah)"/>
+<rect x="60" y="120" width="680" height="42" rx="6" fill="#E3F2FD" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="145" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">② 定向修复或全新实现    有反馈→针对性修复；无反馈→从头实现</text>
+<line x1="400" y1="162" x2="400" y2="170" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4b-ah)"/>
+<rect x="60" y="172" width="680" height="42" rx="6" fill="#E3F2FD" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="197" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">③ 单任务聚焦    严格只处理当前一个用户故事，禁止越界</text>
+<line x1="400" y1="214" x2="400" y2="222" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4b-ah)"/>
+<rect x="60" y="224" width="680" height="42" rx="6" fill="#F3E5F5" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="249" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">④ 质量自检门禁    运行类型检查+风格检查+测试，全通过才继续</text>
+<line x1="400" y1="266" x2="400" y2="274" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4b-ah)"/>
+<rect x="60" y="276" width="680" height="42" rx="6" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="301" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">⑤ 原子化提交    一个故事对应一次提交，包含编号与标题</text>
+<line x1="400" y1="318" x2="400" y2="326" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4b-ah)"/>
+<rect x="60" y="328" width="680" height="42" rx="6" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="353" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">⑥ 进度日志 + 模式记录    追加实现思路、文件范围、可复用模式</text>
+<path d="M 60 245 Q 30 245 30 204 Q 30 193 60 212" fill="none" stroke="#D4850F" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#s4b-ah)"/>
+<text x="15" y="227" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#D4850F">未通过</text>
+<text x="15" y="238" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#D4850F">自行修复</text>
+</svg>
+  </div>
+</div>
+
+<!-- ==================== Step 4 图C：验证智能体工作流程 ==================== -->
+<div class="slide diagram-slide">
+  <div class="step-title">STEP 4 · 内部机制 (3/4)</div>
+  <h2>验证智能体工作流程</h2>
+  <div class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390">
+<defs>
+  <marker id="s4c-ah" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0F3460"/></marker>
+  <marker id="s4c-g" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#2D8B4E"/></marker>
+</defs>
+<text x="400" y="28" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold" fill="#1A1A2E">验证智能体工作流程</text>
+<text x="400" y="50" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#95A5A6">（提示指令文件规定的验证规范）</text>
+<rect x="50" y="70" width="160" height="44" rx="8" fill="#E3F2FD" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="130" y="88" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">当前任务</text>
+<text x="130" y="104" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">+ 验收标准</text>
+<line x1="210" y1="92" x2="258" y2="92" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4c-ah)"/>
+<rect x="260" y="65" width="250" height="54" rx="8" fill="#F3E5F5" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="385" y="88" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">逐条独立验证每条验收标准</text>
+<text x="385" y="103" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">类型检查·测试·浏览器验证·截图</text>
+<line x1="510" y1="92" x2="548" y2="92" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4c-ah)"/>
+<rect x="550" y="65" width="100" height="54" rx="8" fill="#FFF9C4" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="600" y="88" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">全部</text>
+<text x="600" y="105" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">通过？</text>
+<line x1="650" y1="78" x2="698" y2="78" stroke="#2D8B4E" stroke-width="1.8" marker-end="url(#s4c-g)"/>
+<text x="672" y="72" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#2D8B4E">是</text>
+<rect x="700" y="60" width="80" height="36" rx="8" fill="#E8F5E9" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="740" y="82.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">已通过</text>
+<text x="740" y="108" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#2D8B4E">清空反馈</text>
+<line x1="600" y1="119" x2="600" y2="148" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4c-ah)"/>
+<text x="610" y="140" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#C0392B">否</text>
+<rect x="100" y="150" width="550" height="30" rx="8" fill="#16213E" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="375" y="169.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#FFF">撰写结构化失败报告</text>
+<rect x="100" y="188" width="550" height="26" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="375" y="204.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">验证时间  ·  每条验收标准的逐条判定结果</text>
+<rect x="100" y="218" width="550" height="26" rx="4" fill="#FAFAFA" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="375" y="234.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#1A1A2E">未通过标准的具体异常表现  ·  建议修复方向</text>
+<line x1="375" y1="248" x2="375" y2="268" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4c-ah)"/>
+<rect x="200" y="270" width="350" height="40" rx="8" fill="#FFF3E0" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="375" y="286" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">回写到任务清单反馈区域</text>
+<text x="375" y="302" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">累计失败次数 + 1</text>
+<line x1="375" y1="310" x2="375" y2="328" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4c-ah)"/>
+<rect x="200" y="330" width="350" height="40" rx="8" fill="#FFEBEE" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="375" y="346" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">累计失败次数 ≥ 阈值？</text>
+<text x="375" y="362" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">是 → 标记"已阻塞"（优雅降级）</text>
+</svg>
+  </div>
+</div>
+
+<!-- ==================== Step 4 图D：非阻塞流式处理与容错 ==================== -->
+<div class="slide diagram-slide">
+  <div class="step-title">STEP 4 · 内部机制 (4/4)</div>
+  <h2>非阻塞流式处理与容错架构</h2>
+  <div class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
+<defs>
+  <marker id="s4d-ah" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0F3460"/></marker>
+</defs>
+<text x="400" y="28" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold" fill="#1A1A2E">非阻塞流式处理与容错架构</text>
+<rect x="30" y="70" width="150" height="50" rx="8" fill="#F5F5F5" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="105" y="91" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">LLM 子进程</text>
+<text x="105" y="107" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">（输出流）</text>
+<rect x="230" y="70" width="160" height="50" rx="8" fill="#E3F2FD" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="310" y="91" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">后台守护线程</text>
+<text x="310" y="107" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">（逐行读取）</text>
+<line x1="180" y1="95" x2="228" y2="95" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4d-ah)"/>
+<rect x="440" y="70" width="140" height="50" rx="8" fill="#FFF9C4" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="510" y="99.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#1A1A2E">共享缓冲区</text>
+<line x1="390" y1="95" x2="438" y2="95" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4d-ah)"/>
+<rect x="250" y="165" width="300" height="50" rx="8" fill="#FFF3E0" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="186" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">编排引擎主循环</text>
+<text x="400" y="202" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#1A1A2E">（定时提取 + 解析 + 超时判定）</text>
+<path d="M 510 120 Q 510 145 510 163" fill="none" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4d-ah)"/>
+<rect x="30" y="260" width="220" height="30" rx="4" fill="#FFEBEE" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="140" y="279" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">层1：首字响应超时</text>
+<rect x="270" y="260" width="220" height="30" rx="4" fill="#FFEBEE" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="380" y="279" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">层2：持续静默超时</text>
+<rect x="510" y="260" width="250" height="30" rx="4" fill="#FFEBEE" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="635" y="279" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">层3：总时长超时</text>
+<text x="400" y="248" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold" fill="#C0392B">三层超时检测</text>
+<line x1="400" y1="215" x2="400" y2="235" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4d-ah)"/>
+<rect x="620" y="165" width="160" height="50" rx="8" fill="#F3E5F5" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="700" y="186" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#1A1A2E">结果消息识别</text>
+<text x="700" y="201" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#1A1A2E">→ 主动终止子进程</text>
+<line x1="550" y1="190" x2="618" y2="190" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4d-ah)"/>
+<rect x="170" y="320" width="460" height="36" rx="6" fill="#FFF3E0" stroke="#1A1A2E" stroke-width="1.5"/>
+<text x="400" y="342" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1A1A2E">容错策略：首次失败→自动重试；连续失败→终止告警</text>
+<line x1="400" y1="290" x2="400" y2="318" stroke="#0F3460" stroke-width="1.8" marker-end="url(#s4d-ah)"/>
+</svg>
+  </div>
+</div>
+
+<!-- ==================== Step 5 ==================== -->
+<div class="slide" id="s7">
+  <div class="step-title">STEP 5</div>
+  <h2>知识沉淀 · 迭代 CLAUDE.md</h2>
+  <div class="content">
+    <div class="col">
+      <div class="card">
+        <div class="label">操作</div>
+        <p>重新进入 Claude Code，输入以下完整文字：</p>
+        <div style="background:#0f172a;border-radius:8px;padding:16px;margin-top:10px;font-size:13px;line-height:1.7;color:#94a3b8">
+          我希望你按照渐进式披露原则，跟据 @scripts\ralph\progress.txt 迭代根目录 CLAUDE.md 文件。<br>请按以下步骤操作：<br>
+          1. 查找矛盾之处：识别任何相互冲突的指令<br>
+          2. 提取核心要素：一句话项目描述、包管理器、构建命令等<br>
+          3. 分组整理其余内容：按逻辑类别组织为独立 markdown 文件<br>
+          4. 输出精简的根目录 CLAUDE.md + 各分组文件<br>
+          5. 标记待删除的冗余/模糊/显而易见的指令
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card purple">
+        <div class="label">目的</div>
+        <p>将 Ralph 自主开发过程中积累的项目知识（progress.txt）提炼为结构化的项目文档，供后续开发迭代使用。</p>
+      </div>
+      <div class="card amber">
+        <div class="label">⚠ 注意事项</div>
+        <ul>
+          <li>Claude 可能会询问矛盾指令的取舍，需要人工回答</li>
+          <li>检查生成的 CLAUDE.md 是否准确反映项目现状</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="label">产出文档</div>
+        <p>
+          <span class="output-tag">CLAUDE.md</span> 精简的项目根文档<br>
+          <span class="output-tag">docs/*.md</span> 按类别组织的分组文档（TypeScript 规范、测试模式、API 设计等）
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Step 6 ==================== -->
+<div class="slide" id="s8">
+  <div class="step-title">STEP 6</div>
+  <h2>提交 Git · 合并主干</h2>
+  <div class="content">
+    <div class="col">
+      <div class="card">
+        <div class="label">操作</div>
+        <p>在 Claude Code 中输入：</p>
+        <p style="margin-top:8px;color:#fbbf24;font-style:italic">"提交git，合并到主干，切到主干上"</p>
+      </div>
+      <div class="card purple">
+        <div class="label">执行动作</div>
+        <ul>
+          <li>将当前分支所有变更提交</li>
+          <li>切换到 main 分支</li>
+          <li>将开发分支合并到 main</li>
+          <li>确保主干代码是最新的完整交付</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card amber">
+        <div class="label">⚠ 注意事项</div>
+        <ul>
+          <li>合并前确认所有 Story 状态（prd.json 中 passes 字段）</li>
+          <li>如有 blocked 的 Story，评估是否需要手动处理</li>
+          <li>合并冲突时 Claude 会尝试自动解决</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="label">产出</div>
+        <p>
+          <span class="output-tag">main 分支</span> 包含所有已完成 Story 的完整代码<br>
+          <span class="output-tag">git log</span> 清晰的 feat 提交历史
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Step 7 ==================== -->
+<div class="slide" id="s9">
+  <div class="step-title">STEP 7</div>
+  <h2>生成演示流程脚本</h2>
+  <div class="content">
+    <div class="col">
+      <div class="card">
+        <div class="label">操作</div>
+        <p>在 Claude Code 中输入：</p>
+        <p style="margin-top:8px;color:#fbbf24;font-style:italic">"你参考 @tasks/ 目录下的最新的prd文档，为本项目制定一个演示流程脚本，来展示本项目目前为止的所有主流程功能，保存在 docs 下"</p>
+      </div>
+      <div class="card purple">
+        <div class="label">脚本内容</div>
+        <ul>
+          <li>按功能模块组织的演示步骤</li>
+          <li>每个步骤包含：操作描述、预期结果、验证要点</li>
+          <li>覆盖所有已完成的主流程功能</li>
+          <li>包含 demo 数据的使用说明</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card amber">
+        <div class="label">⚠ 注意事项</div>
+        <ul>
+          <li>确保 tasks/ 目录下有最新的 PRD 文档</li>
+          <li>演示脚本应覆盖"黄金路径"（主流程）和关键边界场景</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="label">产出文档</div>
+        <p>
+          <span class="output-tag">docs/演示流程脚本.md</span> 结构化的演示步骤文档，供 Step 8 自动验收使用
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Step 8 ==================== -->
+<div class="slide" id="s10">
+  <div class="step-title">STEP 8</div>
+  <h2>自动验收 · 浏览器走查</h2>
+  <div class="content">
+    <div class="col">
+      <div class="card">
+        <div class="label">操作</div>
+        <p>在 Claude Code 中输入：</p>
+        <p style="margin-top:8px;color:#fbbf24;font-style:italic">"很好。你现在调用 agent browser skill，基于你刚才写的演示流程脚本，走一遍演示流程。过程中遇到任何问题或者bug，不要跳过，不要直接url导航到下一步的页面，而是要直接修复问题，然后再继续演示。"</p>
+      </div>
+      <div class="card purple">
+        <div class="label">执行逻辑</div>
+        <ul>
+          <li>通过 CDP 协议控制 Chrome 浏览器</li>
+          <li>按演示脚本逐步操作页面</li>
+          <li>遇到 bug → 立即修复代码 → 刷新验证 → 继续</li>
+          <li>不会跳过任何步骤或直接导航绕过问题</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card red">
+        <div class="label">⚠ 前置条件</div>
+        <ul>
+          <li>Chrome 必须以 CDP 模式运行（端口 9222）</li>
+          <li>开发服务器必须已启动（如 <code>npm run dev</code>）</li>
+          <li>数据库 seed 数据已就绪</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="label">产出</div>
+        <p>
+          <span class="output-tag">修复后的代码</span> 验收过程中发现的 bug 已即时修复<br>
+          <span class="output-tag">验收通过的项目</span> 全流程功能验证完毕，可交付
+        </p>
+      </div>
+      <div class="card">
+        <div class="label">🎉 完成</div>
+        <p>至此，从一句话需求到可交付的完整项目，全流程结束。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 总结：完整 Harness 流程 ==================== -->
+<div class="slide diagram-slide">
+  <div class="step-title">SUMMARY</div>
+  <h2>完整 Harness 无人工程流程</h2>
+  <div class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520">
+<defs>
+  <marker id="sf-ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0F3460"/></marker>
+</defs>
+<rect x="0" y="0" width="1100" height="520" fill="#FAFAFA" rx="12"/>
+<text x="550" y="30" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold" fill="#1A1A2E">Harness 无人工程 · 端到端流程总览</text>
+<!-- 阶段分界线 -->
+<rect x="20" y="45" width="340" height="465" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="190" y="63" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#3B82F6">人工介入（~15 min）</text>
+<rect x="370" y="45" width="380" height="465" rx="8" fill="#F0FDF4" stroke="#22C55E" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="560" y="63" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#22C55E">全自动无人值守（2~6 h）</text>
+<rect x="760" y="45" width="320" height="465" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="920" y="63" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#F59E0B">收尾与验收（~20 min）</text>
+<!-- Step 0 -->
+<rect x="40" y="80" width="130" height="50" rx="6" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="105" y="101" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#1E40AF">Step 0</text>
+<text x="105" y="118" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#1E40AF">环境准备</text>
+<text x="105" y="145" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#64748B">输入: 压缩包</text>
+<text x="105" y="158" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#64748B">输出: git 仓库</text>
+<line x1="170" y1="105" x2="198" y2="105" stroke="#0F3460" stroke-width="1.5" marker-end="url(#sf-ah)"/>
+<!-- Step 1 -->
+<rect x="200" y="80" width="130" height="50" rx="6" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="265" y="101" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#1E40AF">Step 1</text>
+<text x="265" y="118" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#1E40AF">生成 PRD</text>
+<text x="265" y="145" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#64748B">输入: 需求描述</text>
+<text x="265" y="158" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#2563EB">输出: tasks/prd-*.md</text>
+<line x1="330" y1="105" x2="358" y2="175" stroke="#0F3460" stroke-width="1.5" marker-end="url(#sf-ah)"/>
+<!-- Step 2 -->
+<rect x="200" y="170" width="130" height="50" rx="6" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="265" y="191" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#1E40AF">Step 2</text>
+<text x="265" y="208" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#1E40AF">转换 prd.json</text>
+<text x="265" y="235" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#64748B">输入: prd-*.md</text>
+<text x="265" y="248" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#2563EB">输出: prd.json</text>
+<line x1="330" y1="195" x2="388" y2="195" stroke="#0F3460" stroke-width="1.5" marker-end="url(#sf-ah)"/>
+<!-- Step 3 -->
+<rect x="390" y="170" width="150" height="50" rx="6" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5"/>
+<text x="465" y="191" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#166534">Step 3</text>
+<text x="465" y="208" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#166534">需求精化</text>
+<text x="465" y="235" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#64748B">输入: prd.json + prd-*.md</text>
+<text x="465" y="248" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#166534">输出: 补全后 prd.json</text>
+<line x1="540" y1="195" x2="548" y2="285" stroke="#0F3460" stroke-width="1.5" marker-end="url(#sf-ah)"/>
+<!-- Step 4 -->
+<rect x="390" y="280" width="350" height="70" rx="6" fill="#DCFCE7" stroke="#22C55E" stroke-width="2"/>
+<text x="565" y="301" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold" fill="#166534">Step 4 · 自主开发与验证循环</text>
+<text x="565" y="318" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#166534">Developer Agent ⇄ Validator Agent（最多 50 轮）</text>
+<text x="565" y="335" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#64748B">输入: prd.json + DEVELOPER.md + VALIDATOR.md</text>
+<text x="565" y="365" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#166534">输出: git commits + progress.txt + prd.json(状态更新)</text>
+<line x1="740" y1="315" x2="778" y2="315" stroke="#0F3460" stroke-width="1.5" marker-end="url(#sf-ah)"/>
+<!-- Step 5 -->
+<rect x="780" y="80" width="130" height="50" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="845" y="101" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#92400E">Step 5</text>
+<text x="845" y="118" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#92400E">知识沉淀</text>
+<text x="845" y="145" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#64748B">输入: progress.txt</text>
+<text x="845" y="158" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#92400E">输出: CLAUDE.md</text>
+<!-- Step 6 -->
+<rect x="780" y="180" width="130" height="50" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="845" y="201" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#92400E">Step 6</text>
+<text x="845" y="218" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#92400E">合并主干</text>
+<text x="845" y="245" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#64748B">输入: 开发分支</text>
+<text x="845" y="258" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#92400E">输出: main 分支</text>
+<line x1="845" y1="130" x2="845" y2="178" stroke="#0F3460" stroke-width="1.5" marker-end="url(#sf-ah)"/>
+<!-- Step 7 -->
+<rect x="940" y="180" width="130" height="50" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="1005" y="201" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#92400E">Step 7</text>
+<text x="1005" y="218" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#92400E">演示脚本</text>
+<text x="1005" y="245" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#64748B">输入: prd-*.md</text>
+<text x="1005" y="258" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#92400E">输出: 演示流程脚本.md</text>
+<line x1="910" y1="205" x2="938" y2="205" stroke="#0F3460" stroke-width="1.5" marker-end="url(#sf-ah)"/>
+<!-- Step 8 -->
+<rect x="780" y="290" width="290" height="50" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="925" y="311" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#92400E">Step 8 · 自动验收（浏览器走查）</text>
+<text x="925" y="328" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#92400E">CDP 控制 Chrome · 遇 bug 即修</text>
+<text x="925" y="355" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#64748B">输入: 演示脚本 + 运行中项目</text>
+<text x="925" y="368" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="9" fill="#92400E">输出: 可交付项目</text>
+<line x1="1005" y1="230" x2="1005" y2="288" stroke="#0F3460" stroke-width="1.5" marker-end="url(#sf-ah)"/>
+<!-- 连接 Step4 → Step5 -->
+<path d="M 740 300 Q 760 300 760 105 Q 760 105 778 105" fill="none" stroke="#0F3460" stroke-width="1.5" marker-end="url(#sf-ah)"/>
+<!-- 关键文档图例 -->
+<rect x="40" y="420" width="700" height="80" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="60" y="442" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" font-weight="bold" fill="#1A1A2E">关键文档：</text>
+<rect x="60" y="452" width="12" height="12" rx="2" fill="#DBEAFE"/><text x="78" y="463" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#1A1A2E">tasks/prd-*.md（PRD）</text>
+<rect x="230" y="452" width="12" height="12" rx="2" fill="#FFF3E0"/><text x="248" y="463" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#1A1A2E">scripts/ralph/prd.json（任务清单）</text>
+<rect x="470" y="452" width="12" height="12" rx="2" fill="#E8F5E9"/><text x="488" y="463" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#1A1A2E">progress.txt（进度日志）</text>
+<rect x="60" y="475" width="12" height="12" rx="2" fill="#F3E5F5"/><text x="78" y="486" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#1A1A2E">DEVELOPER.md / VALIDATOR.md（智能体指令）</text>
+<rect x="370" y="475" width="12" height="12" rx="2" fill="#FEF3C7"/><text x="388" y="486" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#1A1A2E">CLAUDE.md（项目知识库）</text>
+</svg>
+  </div>
+</div>
+
+<!-- ==================== 导航 ==================== -->
+<div class="nav">
+  <button onclick="go(-1)">← 上一页</button>
+  <button onclick="go(1)">下一页 →</button>
+</div>
+<div class="page-num" id="pageNum">1 / 19</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+let cur=0;
+function show(n){
+  slides[cur].classList.remove('active');
+  cur=Math.max(0,Math.min(n,slides.length-1));
+  slides[cur].classList.add('active');
+  document.getElementById('pageNum').textContent=`${cur+1} / ${slides.length}`;
+}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')go(1);
+  if(e.key==='ArrowLeft')go(-1);
+});
+</script>
+
+</body>
+</html>

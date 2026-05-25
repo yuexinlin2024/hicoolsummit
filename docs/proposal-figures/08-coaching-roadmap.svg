@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="450" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">四周陪跑路径图</text>
+<line x1="140" y1="92" x2="740" y2="92" stroke="#e5e7eb" stroke-width="3"/>
+<circle cx="140" cy="92" r="15" fill="#ffffff" stroke="#1a56db" stroke-width="3"/>
+<circle cx="140" cy="92" r="6" fill="#1a56db"/>
+<text x="140" y="58" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a56db">第 1 周</text>
+<text x="140" y="72" text-anchor="middle" font-size="11" fill="#1a56db">启动落地</text>
+<line x1="140" y1="107" x2="140" y2="128" stroke="#1a56db" stroke-width="1.5" opacity="0.5"/>
+<rect x="60" y="128" width="160" height="100" rx="10" fill="#dbeafe" stroke="#1a56db" stroke-width="1.5"/>
+<text x="140" y="155" text-anchor="middle" font-size="11" fill="#1f2937">完成首个真实功能交付</text>
+<text x="140" y="181" text-anchor="middle" font-size="11" fill="#1f2937">建立开发环境与工作流</text>
+<text x="140" y="207" text-anchor="middle" font-size="11" fill="#1f2937">解决初期配置问题</text>
+<circle cx="340" cy="92" r="15" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="340" cy="92" r="6" fill="#7c3aed"/>
+<text x="340" y="58" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">第 2 周</text>
+<text x="340" y="72" text-anchor="middle" font-size="11" fill="#7c3aed">规范建立</text>
+<line x1="340" y1="107" x2="340" y2="128" stroke="#7c3aed" stroke-width="1.5" opacity="0.5"/>
+<rect x="260" y="128" width="160" height="100" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="340" y="155" text-anchor="middle" font-size="11" fill="#1f2937">PRD 编写规范成型</text>
+<text x="340" y="181" text-anchor="middle" font-size="11" fill="#1f2937">验收标准库沉淀</text>
+<text x="340" y="207" text-anchor="middle" font-size="11" fill="#1f2937">团队内部最佳实践</text>
+<circle cx="540" cy="92" r="15" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+<circle cx="540" cy="92" r="6" fill="#059669"/>
+<text x="540" y="58" text-anchor="middle" font-size="13" font-weight="bold" fill="#059669">第 3 周</text>
+<text x="540" y="72" text-anchor="middle" font-size="11" fill="#059669">定制优化</text>
+<line x1="540" y1="107" x2="540" y2="128" stroke="#059669" stroke-width="1.5" opacity="0.5"/>
+<rect x="460" y="128" width="160" height="100" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="540" y="155" text-anchor="middle" font-size="11" fill="#1f2937">Agent 指令场景化优化</text>
+<text x="540" y="181" text-anchor="middle" font-size="11" fill="#1f2937">交付效率可量化提升</text>
+<text x="540" y="207" text-anchor="middle" font-size="11" fill="#1f2937">复杂需求处理策略</text>
+<circle cx="740" cy="92" r="15" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<circle cx="740" cy="92" r="6" fill="#d97706"/>
+<text x="740" y="58" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">第 4 周</text>
+<text x="740" y="72" text-anchor="middle" font-size="11" fill="#d97706">独立运行</text>
+<line x1="740" y1="107" x2="740" y2="128" stroke="#d97706" stroke-width="1.5" opacity="0.5"/>
+<rect x="660" y="128" width="160" height="100" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="740" y="155" text-anchor="middle" font-size="11" fill="#1f2937">团队完全自主运行</text>
+<text x="740" y="181" text-anchor="middle" font-size="11" fill="#1f2937">内部知识文档输出</text>
+<text x="740" y="207" text-anchor="middle" font-size="11" fill="#1f2937">具备独立迭代能力</text>
+<text x="450" y="260" text-anchor="middle" font-size="12" fill="#6b7280">团队能力成长进度</text>
+<rect x="140" y="275" width="600" height="16" rx="8" fill="#f3f4f6"/>
+<rect x="140" y="275" width="150" height="16" rx="8" fill="#1a56db" opacity="0.7"/>
+<text x="215" y="307" text-anchor="middle" font-size="10" fill="#1a56db">基础搭建</text>
+<rect x="290" y="275" width="150" height="16" rx="0" fill="#7c3aed" opacity="0.7"/>
+<text x="365" y="307" text-anchor="middle" font-size="10" fill="#7c3aed">规范沉淀</text>
+<rect x="440" y="275" width="150" height="16" rx="0" fill="#059669" opacity="0.7"/>
+<text x="515" y="307" text-anchor="middle" font-size="10" fill="#059669">效率提升</text>
+<rect x="590" y="275" width="150" height="16" rx="8" fill="#d97706" opacity="0.7"/>
+<text x="665" y="307" text-anchor="middle" font-size="10" fill="#d97706">独立运行</text>
+</svg>

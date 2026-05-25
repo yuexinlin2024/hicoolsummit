@@ -1,0 +1,11 @@
+根据下面的需求，我们现在生成prd。调用你的prd skill
+
+有很多需求并没有实现，需要根据原型在迭代一轮
+1、页面原型按照E:\AI\summit_html_codex目录下的html文件作为页面原型1:1实现，忽略其他文件类型
+2、业务流程及相应的规则参考E:\AI\summit_html_codex\PRD.md
+
+技术要求
+> 项目：HICOOL 2026 全球创业者峰会全栈工程。三个独立子工程：
+> - `app/` — 多端 App（uni-app + Vue3 + TS + Vite），产物覆盖 H5 / 微信小程序 / iOS / Android
+> - `app-admin/` — 桌面运营后台（Vue3 + Vite + Naive UI 2 + Pinia + vue-router 4 + TS strict），独立部署到 `admin-summit.hc-cup.com`
+> - `app-server/` — 后端 API（PHP 8.3 + PhalApi）
